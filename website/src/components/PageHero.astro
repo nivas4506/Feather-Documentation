@@ -1,0 +1,123 @@
+---
+/**
+ * PageHero — reusable inner-page hero built from the Gradient 3D Studio Figma
+ * template (vxMDZjzRyD3JtXcvpOd44p · node 1:77): midnight-violet canvas, layered
+ * glass-wave glow, tag pill, Poppins display headline, frosted pill CTAs and a
+ * bottom metric strip.
+ */
+interface Action {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  tag: string;
+  title: string;
+  accent?: string;
+  description: string;
+  primary?: Action;
+  secondary?: Action;
+  stats?: Stat[];
+  anchors?: { label: string; href: string }[];
+}
+
+const { tag, title, accent, description, primary, secondary, stats = [], anchors = [] } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-white/10 bg-[#13002f]">
+  <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
+    <img
+      src="/assets/gradient-wave-back.svg"
+      alt=""
+      class="absolute left-1/2 top-[38%] w-[150%] max-w-none -translate-x-1/2 opacity-70"
+    />
+    <img
+      src="/assets/gradient-wave-mid.svg"
+      alt=""
+      class="absolute -bottom-28 left-1/2 w-[125%] max-w-none -translate-x-1/2 opacity-70 mix-blend-lighten"
+    />
+    <img
+      src="/assets/gradient-wave-glow.svg"
+      alt=""
+      class="absolute -bottom-20 left-1/2 w-[115%] max-w-none -translate-x-1/2 opacity-60 mix-blend-plus-lighter"
+    />
+  </div>
+
+  <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pt-16 pb-10 text-center sm:px-6 sm:pt-20 lg:px-8">
+    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
+      <span class="flex h-[22px] w-[22px] items-center justify-center overflow-hidden rounded-full border border-[#7453fa] bg-white">
+        <img src="/favicon.svg" alt="" width="22" height="22" class="h-full w-full object-cover" />
+      </span>
+      <span class="font-display text-xs tracking-wide text-[#faeeff]">{tag}</span>
+    </span>
+
+    <h1 class="mt-6 font-display text-4xl font-normal leading-[0.95] tracking-[-0.025em] text-[#faeeff] sm:text-6xl lg:text-7xl">
+      {title}
+      {accent && (
+        <>
+          <br />
+          <span class="bg-linear-to-r from-[#c4b5fd] via-[#e9d5ff] to-white bg-clip-text text-transparent">{accent}</span>
+        </>
+      )}
+    </h1>
+
+    <p class="mt-6 max-w-[580px] font-display text-sm leading-[1.55] text-[#bdb8c5] sm:text-base">
+      {description}
+    </p>
+
+    {(primary || secondary) && (
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        {primary && (
+          <a
+            href={primary.href}
+            target={primary.external ? '_blank' : undefined}
+            rel={primary.external ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center justify-center rounded-full border border-white/80 bg-[#1a073a]/55 px-7 py-3.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md transition-all hover:bg-[#1a073a]/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          >
+            {primary.label}
+          </a>
+        )}
+        {secondary && (
+          <a
+            href={secondary.href}
+            target={secondary.external ? '_blank' : undefined}
+            rel={secondary.external ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center justify-center rounded-full border border-white/20 bg-[#f6f5f5]/10 px-7 py-3.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md transition-all hover:bg-[#f6f5f5]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          >
+            {secondary.label}
+          </a>
+        )}
+      </div>
+    )}
+
+    {stats.length > 0 && (
+      <dl class="mt-12 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md sm:grid-cols-4">
+        {stats.map((s) => (
+          <div class="bg-[#13002f]/60 px-4 py-4">
+            <dt class="font-display text-[11px] uppercase tracking-wider text-[#bdb8c5]">{s.label}</dt>
+            <dd class="mt-1 font-display text-lg font-semibold text-[#faeeff] sm:text-xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {anchors.length > 0 && (
+      <nav class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="On this page">
+        {anchors.map((a) => (
+          <a
+            href={a.href}
+            class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-display text-xs font-medium text-[#e4dcf2] backdrop-blur-md transition-colors hover:border-violet-300/50 hover:bg-white/10 hover:text-white"
+          >
+            {a.label}
+          </a>
+        ))}
+      </nav>
+    )}
+  </div>
+</section>

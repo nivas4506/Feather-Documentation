@@ -54,7 +54,7 @@ export default function QuickStartTabs({
   const label = `${OS_LABELS[os]} · v${version}`;
 
   return (
-    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-5 sm:p-6 shadow-xs space-y-4">
+    <div class="rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] p-5 sm:p-6 shadow-xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div
           class="flex flex-wrap gap-1.5"
@@ -72,10 +72,10 @@ export default function QuickStartTabs({
                 aria-selected={active}
                 aria-controls="quickstart-panel"
                 onClick={() => setOs(item.id)}
-                class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 ${
+                class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
                   active
-                    ? 'bg-teal-600 text-white dark:bg-teal-400 dark:text-slate-950'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/90 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-violet-600 text-white dark:bg-violet-400 dark:text-[#13002f]'
+                    : 'bg-violet-100 text-[#524769] hover:bg-violet-100 dark:bg-white/10 dark:text-[#e4dcf2] dark:hover:bg-white/15'
                 }`}
               >
                 {item.label}
@@ -84,7 +84,7 @@ export default function QuickStartTabs({
           })}
         </div>
 
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-500/25 bg-teal-500/10 px-2.5 py-1 font-mono text-[11px] text-teal-700 dark:text-teal-300">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] text-violet-700 dark:text-violet-300">
           <ShieldCheck class="h-3.5 w-3.5" />
           SHA-256: {sha256.slice(0, 12)}…
         </span>
@@ -98,13 +98,13 @@ export default function QuickStartTabs({
         <CopyBlock label={label} code={command} wrap />
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6a5c85] dark:text-[#bdb8c5]">
         <span>
-          Flash with <strong class="text-slate-700 dark:text-slate-200">Rufus (DD mode)</strong>, Balena Etcher, or Ventoy — disable Secure Boot in BIOS/UEFI.
+          Flash with <strong class="text-[#3b2d57] dark:text-[#e4dcf2]">Rufus (DD mode)</strong>, Balena Etcher, or Ventoy — disable Secure Boot in BIOS/UEFI.
         </span>
         <a
           href="/download/"
-          class="inline-flex items-center gap-1 font-semibold text-teal-600 dark:text-teal-400 hover:underline whitespace-nowrap"
+          class="inline-flex items-center gap-1 font-semibold text-violet-600 dark:text-violet-400 hover:underline whitespace-nowrap"
         >
           Open Download Hub
           <ArrowUpRight class="h-3.5 w-3.5" />

@@ -1,6 +1,5 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import FeatherHero3D from '../components/FeatherHero3D';
 import LandingStage from '../components/LandingStage';
 import QuickStartTabs from '../components/QuickStartTabs';
 import releases from '../data/releases.json';
@@ -8,370 +7,308 @@ import benchmarks from '../data/benchmarks.json';
 
 const stableRelease = releases.channels[0]?.releases[0];
 const artifact = stableRelease?.artifacts[0];
-const bootMetric = benchmarks.metrics.find((m) => m.id === 'boot-time');
-const bootBars = bootMetric?.comparisons.slice(0, 4) ?? [];
-const maxBootVal = Math.max(...bootBars.map((b) => b.value), 1);
+const bootMetric = benchmarks.metrics.find((metric) => metric.id === 'boot-time');
+const bootBars = bootMetric?.comparisons.slice(0, 5) ?? [];
+const maxBootVal = Math.max(...bootBars.map((item) => item.value), 1);
 
-const journeySteps = [
+const capabilities = [
   {
-    num: '01',
-    title: 'Download Split ISO',
-    desc: 'Grab part.aa, part.ab, and .sha256 directly from GitHub Releases.',
+    number: '01',
+    title: 'Private by default',
+    text: 'Feather AI runs local models through featherd. No account, API key, or cloud round trip is required.',
   },
   {
-    num: '02',
-    title: 'Reassemble & Verify',
-    desc: 'Join both parts and validate the SHA-256 hash in one command.',
+    number: '02',
+    title: 'Recoverable by design',
+    text: 'Btrfs snapshots, GRUB rollback, LUKS2, and Argon2id keep both the system and your recovery options intact.',
   },
   {
-    num: '03',
-    title: 'Calamares Install',
-    desc: '20 GB min disk, optional LUKS2 + Argon2id & 10 Btrfs subvolumes.',
-  },
-  {
-    num: '04',
-    title: '13-Step OOBE',
-    desc: 'Configure language, Wi-Fi, account/PIN, theme & launch desktop.',
+    number: '03',
+    title: 'Compatible in practice',
+    text: 'Launch Steam and Proton games natively, or stream Windows 11 apps through an isolated RemoteApp workspace.',
   },
 ];
 
-const pathways = [
+const installSteps = [
   {
-    role: 'Desktop Switchers',
-    title: 'Replace Windows or revive a laptop',
-    desc: 'Hybrid BIOS/UEFI Live ISO, Rufus DD flashing guide, 23 GB dual-boot support, and built-in NVMe / Intel VMD / Wi-Fi drivers.',
+    title: 'Join',
+    text: 'Combine the two ISO parts on Windows, Linux, or macOS.',
+  },
+  {
+    title: 'Verify',
+    text: 'Compare the completed image against the published SHA-256 digest.',
+  },
+  {
+    title: 'Flash',
+    text: 'Write the ISO in DD mode with Rufus, Etcher, or Ventoy.',
+  },
+  {
+    title: 'Boot',
+    text: 'Choose your disk layout, encryption, account, and desktop preferences.',
+  },
+];
+
+const audiences = [
+  {
+    label: 'For your existing laptop',
+    title: 'Windows replacement',
+    text: 'Hybrid BIOS/UEFI support, Intel VMD and NVMe drivers, and a guided Calamares installer.',
     href: '/download/',
-    cta: 'Download v2.6.0',
+    cta: 'Prepare the ISO',
   },
   {
-    role: 'Evaluators & Reviewers',
-    title: 'Inspect proof before you install',
-    desc: 'Real November 2026 Phoronix benchmarks vs. 5 operating systems, full QEMU demo, screenshots, and the complete 48-package list.',
+    label: 'For a careful review',
+    title: 'Evidence first',
+    text: 'Real desktop captures, benchmark runs, hardware requirements, and a complete package inventory.',
     href: '/explore/',
-    cta: 'View Benchmarks & Tour',
+    cta: 'Inspect the system',
   },
   {
-    role: 'Builders & Contributors',
-    title: 'Hack on the kernel & AI SDK',
-    desc: 'Rebuild linux-image-7.3.4-featheros, run incremental Docker ISO builds, or write native C/GTK3 apps with <feather/ai.h>.',
+    label: 'For developers',
+    title: 'Build and modify',
+    text: 'The Debian base, native AI SDK, kernel configuration, and ISO build process are documented.',
     href: '/docs/developer/building/',
-    cta: 'Open Developer Docs',
+    cta: 'Read build docs',
   },
 ];
 ---
 
 <MarketingLayout
-  title="FeatherOS — AI-Native Desktop Linux"
-  description="FeatherOS is an AI-native desktop Linux distribution built on Debian 13 (Trixie), KDE Plasma 6, a custom Linux 7.3.4 kernel, offline local AI, and Windows 11 RemoteApp mode."
+  title="FeatherOS — A local-first desktop OS"
+  description="FeatherOS combines Debian 13, KDE Plasma 6, an agentic Linux kernel, private local AI, and Windows compatibility in one desktop operating system."
   transparentHeader={true}
 >
-  <!-- Stage 1: Gradient 3D Studio Full-Viewport Hero (Figma vxMDZjzRyD3JtXcvpOd44p · node 1:77) -->
-  <section class="relative flex min-h-[calc(100vh-73px)] sm:min-h-[820px] flex-col justify-between overflow-hidden border-b border-white/10 bg-[#13002f]">
-    <!-- Glass Background Waves (1:78) -->
-    <div
-      class="pointer-events-none select-none absolute inset-0 overflow-hidden"
-      aria-hidden="true"
-    >
-      <div class="absolute left-1/2 top-[53px] h-[1652px] w-[2158px] -translate-x-1/2">
-        <img
-          src="/assets/gradient-wave-back.svg"
-          alt=""
-          class="absolute -left-[5.39%] -top-[7.04%] h-[114.08%] w-[110.78%] max-w-none"
-        />
-        <img
-          src="/assets/gradient-wave-mid.svg"
-          alt=""
-          class="absolute left-[11.78%] top-[26.69%] h-[35.3%] w-[76.48%] max-w-none mix-blend-lighten"
-        />
-        <img
-          src="/assets/gradient-wave-glow.svg"
-          alt=""
-          class="absolute left-[13.97%] top-[33.42%] h-[24.1%] w-[73.43%] max-w-none mix-blend-plus-lighter"
-        />
-      </div>
+  <!-- Home: opening statement -->
+  <section class="relative isolate overflow-hidden border-b border-white/10 bg-[#13002f] text-[#faeeff]">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <img src="/assets/gradient-wave-back.svg" alt="" class="absolute left-1/2 top-[-30%] w-[min(150%,1180px)] -translate-x-1/2 opacity-55" />
+      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(19,0,47,0.96)_10%,rgba(19,0,47,0.58)_58%,rgba(19,0,47,0.88)_100%)]"></div>
+      <div class="fos-hero-grid absolute inset-0 opacity-25"></div>
     </div>
 
-    <!-- Top spacer for optical centering -->
-    <div class="h-6 sm:h-10" aria-hidden="true"></div>
-
-    <!-- Centered Hero Content (1:104 + 1:95) -->
-    <div class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-6 lg:px-8">
-      <!-- Tag Pill (1:104) -->
-      <a
-        href={stableRelease?.notesUrl ?? '/docs/changelog/'}
-        class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/15"
-      >
-        <span class="flex h-[22px] w-[22px] items-center justify-center overflow-hidden rounded-full border border-[#7453fa] bg-white">
-          <img src="/favicon.svg" alt="" width="22" height="22" class="h-full w-full object-cover" />
-        </span>
-        <span class="font-display text-xs font-normal tracking-wide text-[#faeeff]">
-          3D AI-Native Linux · v{releases.latestStable}
-        </span>
-      </a>
-
-      <!-- Massive 3-Line Display Headline (1:97) -->
-      <h1 class="mt-6 font-display text-5xl font-normal leading-[0.9] tracking-[-0.025em] text-[#faeeff] sm:text-7xl md:text-[88px] lg:text-[108px]">
-        AI-Native<br />
-        Desktop Linux<br />
-        In Real 3D
-      </h1>
-
-      <!-- Subtitle (1:98) -->
-      <p class="mt-8 max-w-[540px] font-display text-sm leading-[1.45] text-[#bdb8c5] sm:text-base">
-        Offline local AI, a custom <strong class="font-medium text-[#faeeff]">Linux 7.3.4</strong> agentic kernel, and seamless <strong class="font-medium text-[#faeeff]">Windows 11 RemoteApp</strong> mode — unified on Debian 13 &amp; KDE Plasma 6.
-      </p>
-
-      <!-- Dual Frosted Pill Buttons (1:99) -->
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+    <div class="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-10 px-4 py-16 sm:min-h-[720px] sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:px-8">
+      <div class="max-w-3xl">
         <a
-          href="/download/"
-          class="inline-flex items-center justify-center gap-2 rounded-full border border-white/80 bg-[#1a073a]/55 px-7 py-3.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md transition-all hover:bg-[#1a073a]/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          href="/docs/changelog/"
+          class="inline-flex items-center gap-2 border-b border-violet-300/40 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-200"
         >
-          <span>Download v{releases.latestStable}</span>
-          <span class="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[11px]">
-            {artifact?.size ?? '3.09 GiB'}
-          </span>
+          FeatherOS v{releases.latestStable} · Debian 13
+          <span aria-hidden="true">→</span>
         </a>
-        <a
-          href="/3d/"
-          class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#f6f5f5]/10 px-7 py-3.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md transition-all hover:bg-[#f6f5f5]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
-        >
-          Launch 3D Studio
-        </a>
+
+        <h1 class="mt-7 max-w-[760px] font-display text-[clamp(3.25rem,8vw,7.25rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+          A desktop<br />
+          that thinks<br />
+          <span class="text-violet-300">at the edge.</span>
+        </h1>
+
+        <p class="mt-8 max-w-xl text-base leading-7 text-[#cbc4d8] sm:text-lg">
+          Local AI, Btrfs recovery, and Windows compatibility come together in a fast KDE Plasma desktop built on a custom Linux 7.3.4 kernel.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href="/download/"
+            class="inline-flex min-h-12 items-center justify-between gap-7 rounded-full bg-[#f4efff] px-6 text-sm font-semibold text-[#13002f] transition-transform hover:-translate-y-0.5"
+          >
+            Download v{releases.latestStable}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/explore/"
+            class="text-sm font-semibold text-white underline decoration-white/30 underline-offset-8 hover:decoration-white"
+          >
+            See what is inside
+          </a>
+        </div>
       </div>
-    </div>
 
-    <!-- Bottom 3-Metric Trust Strip (1:82) -->
-    <div class="relative z-10 mx-auto flex flex-wrap items-center justify-center gap-6 px-4 pb-8 pt-6 text-xs font-medium text-[#f3ecff]/90 sm:gap-8">
-      <span class="inline-flex items-center gap-1.5">
-        <svg class="h-4 w-4 text-violet-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-        <span class="font-display">5.52 s Boot Time</span>
-      </span>
-      <span class="inline-flex items-center gap-1.5">
-        <svg class="h-4 w-4 text-violet-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-          <line x1="12" y1="22.08" x2="12" y2="12"></line>
-        </svg>
-        <span class="font-display">48 Native Packages</span>
-      </span>
-      <span class="inline-flex items-center gap-1.5">
-        <svg class="h-4 w-4 text-violet-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-          <rect x="9" y="9" width="6" height="6"></rect>
-          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-        </svg>
-        <span class="font-display">100% Offline Local AI</span>
-      </span>
+      <div class="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end">
+        <div class="absolute -inset-8 rounded-full bg-violet-500/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative border-l border-t border-white/15 bg-[#1a073a]/65 p-5 backdrop-blur-xl sm:p-7">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-violet-300">System status</p>
+              <p class="mt-1 font-display text-lg font-semibold">Feather shell</p>
+            </div>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_18px_rgba(110,231,183,0.9)]" aria-label="System ready"></span>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-white/10">
+            <div class="border-r border-white/10 py-6 pr-5">
+              <p class="font-mono text-3xl font-semibold text-violet-200">5.52<span class="text-base"> s</span></p>
+              <p class="mt-2 text-xs text-[#bdb8c5]">Boot to desktop</p>
+            </div>
+            <div class="py-6 pl-5">
+              <p class="font-mono text-3xl font-semibold text-violet-200">48</p>
+              <p class="mt-2 text-xs text-[#bdb8c5]">Native packages</p>
+            </div>
+          </div>
+
+          <div class="py-5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#bdb8c5]">Local AI core</span>
+              <span class="font-mono text-emerald-300">OFFLINE</span>
+            </div>
+            <div class="mt-3 h-px bg-white/10">
+              <div class="h-px w-[82%] bg-gradient-to-r from-violet-400 to-fuchsia-300"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-px bg-white/10 text-center">
+            <div class="bg-[#13002f] px-2 py-4">
+              <p class="font-mono text-sm">Qwen</p>
+              <p class="mt-1 text-[10px] text-[#bdb8c5]">Text model</p>
+            </div>
+            <div class="bg-[#13002f] px-2 py-4">
+              <p class="font-mono text-sm">SmolVLM</p>
+              <p class="mt-1 text-[10px] text-[#bdb8c5]">Vision model</p>
+            </div>
+            <div class="bg-[#13002f] px-2 py-4">
+              <p class="font-mono text-sm">RAG</p>
+              <p class="mt-1 text-[10px] text-[#bdb8c5]">Local index</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Stage 2: Interactive WebGL 3D Architecture & Live Desktop Preview -->
-  <section class="relative border-b border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#160336]">
-    <div class="fos-hero-grid absolute inset-0 opacity-45 pointer-events-none" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 space-y-12">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-          Interactive 3D Architecture &amp; Live Captures
-        </p>
-        <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
-          Orbit the 4-tier OS stack in real time
-        </h2>
-        <p class="mt-3 text-sm sm:text-base text-[#524769] dark:text-[#bdb8c5]">
-          Move your cursor across the Three.js scene to inspect the sculpted Feather + Spark core, switch lighting presets, or preview real QEMU desktop captures below.
-        </p>
+  <!-- Evidence strip -->
+  <section class="border-b border-violet-200/70 dark:border-white/10">
+    <div class="mx-auto grid max-w-7xl divide-y divide-violet-200/70 dark:divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div class="px-4 py-7 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">01 / Kernel</p>
+        <p class="mt-2 font-display text-lg font-semibold">Linux 7.3.4, tuned in-house</p>
       </div>
-
-      <div class="mx-auto max-w-5xl">
-        <FeatherHero3D client:load mode="hero" />
+      <div class="px-4 py-7 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">02 / Base</p>
+        <p class="mt-2 font-display text-lg font-semibold">Debian 13, long-lived foundation</p>
       </div>
-
-      <LandingStage client:load />
+      <div class="px-4 py-7 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">03 / Desktop</p>
+        <p class="mt-2 font-display text-lg font-semibold">KDE Plasma 6, ready on Wayland</p>
+      </div>
     </div>
   </section>
 
-  <!-- Stage 3: Asymmetric Bento Grid ("Why FeatherOS") -->
+  <!-- Desktop proof -->
+  <section class="bg-[#f4f1fb] dark:bg-[#160336]/70">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="grid items-end gap-8 lg:grid-cols-[1fr_340px]">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+            Actual desktop
+          </p>
+          <h2 class="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-6xl">
+            See the system before you install it.
+          </h2>
+        </div>
+        <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">
+          These captures come from QEMU sessions, not concept renders. Switch views to inspect boot, the shell, launcher, and recovery menu.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <LandingStage client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability narrative -->
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-          Why FeatherOS
+    <div class="grid gap-12 lg:grid-cols-[300px_1fr]">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+          What changes
         </p>
-        <h2 class="mt-2 font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]">
-          Engineered as a complete desktop stack
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+          One coherent system, not an app bundle.
         </h2>
       </div>
-      <a
-        href="/explore/"
-        class="text-sm font-semibold text-violet-700 dark:text-violet-300 hover:underline whitespace-nowrap"
-      >
-        Explore all 48 packages →
-      </a>
-    </div>
 
-    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      <!-- Card A (7 cols): Offline Local AI Core -->
-      <article class="fos-3d-card lg:col-span-7 flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 sm:p-8 shadow-xs hover:border-violet-400/60 transition-colors">
-        <div>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-1 text-xs font-semibold text-fuchsia-700 dark:text-fuchsia-300">
-            100% Offline Local AI
-          </span>
-          <h3 class="mt-4 font-display text-xl sm:text-2xl font-semibold text-[#13002f] dark:text-[#faeeff]">
-            SLM + VLM inference built right into the OS
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
-            Bundles <code class="font-mono text-[#13002f] dark:text-[#e9d5ff]">llama.cpp b13171</code>, <strong>Qwen2.5-0.5B-Instruct</strong>, and <strong>SmolVLM-256M</strong> via <code class="font-mono">featherd</code>. Summon <strong>Feather HUD</strong> (<code class="font-mono">Meta+Space</code>) or <strong>Assistant</strong> (<code class="font-mono">Meta+A</code>) with zero cloud dependency.
-          </p>
-        </div>
-        <div class="mt-6 rounded-xl border border-white/10 bg-[#13002f] p-4 font-mono text-xs text-slate-200 space-y-1.5 overflow-x-auto">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2 text-[10px] text-[#bdb8c5]">
-            <span>/run/feather/ai.sock</span>
-            <span class="text-violet-300">● Offline Ready</span>
-          </div>
-          <p><span class="text-violet-400">$</span> feather-ai status</p>
-          <p class="text-[#bdb8c5]">SLM: <span class="text-[#faeeff]">Qwen2.5-0.5B-Instruct</span> · VLM: <span class="text-[#faeeff]">SmolVLM-256M</span></p>
-          <p><span class="text-violet-400">$</span> feather-rag &quot;How does snapshot recovery work?&quot;</p>
-          <p class="text-violet-200">Select a prior Btrfs snapshot in GRUB to roll back without losing /@home.</p>
-        </div>
-      </article>
-
-      <!-- Card B (5 cols): Measured Boot & Speed -->
-      <article class="fos-3d-card lg:col-span-5 flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 sm:p-8 shadow-xs hover:border-violet-400/60 transition-colors">
-        <div>
-          <span class="inline-flex items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
-            Measured Speed
-          </span>
-          <div class="mt-4 flex items-baseline gap-2">
-            <span class="font-mono text-4xl font-extrabold tracking-tight text-[#13002f] dark:text-[#faeeff]">5.52 s</span>
-            <span class="text-xs font-medium text-[#6a5c85] dark:text-[#bdb8c5]">boot to graphical.target</span>
-          </div>
-          <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
-            November 2026 Phoronix &amp; <code class="font-mono">systemd-analyze</code> benchmarks vs. 5 major desktops.
-          </p>
-        </div>
-        <div class="mt-6 space-y-3">
-          {bootBars.map((row) => {
-            const pct = Math.max(10, Math.round((row.value / maxBootVal) * 100));
-            return (
-              <div>
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class={row.isFeather ? 'font-bold text-violet-700 dark:text-violet-300' : 'text-[#524769] dark:text-[#bdb8c5]'}>
-                    {row.system}
-                  </span>
-                  <span class={row.isFeather ? 'font-mono font-bold text-violet-700 dark:text-violet-300' : 'font-mono text-[#6a5c85] dark:text-[#9c92ad]'}>
-                    {row.display}
-                  </span>
-                </div>
-                <div class="h-2 w-full rounded-full bg-violet-100 dark:bg-white/10 overflow-hidden">
-                  <div
-                    class={
-                      row.isFeather
-                        ? 'h-full rounded-full bg-linear-to-r from-[#7453fa] to-[#c4b5fd]'
-                        : 'h-full rounded-full bg-slate-400/50 dark:bg-white/25'
-                    }
-                    style={`width: ${pct}%`}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <a
-          href="/explore/#benchmarks"
-          class="mt-5 inline-flex items-center text-xs font-semibold text-violet-700 dark:text-violet-300 hover:underline"
-        >
-          See all 8 Phoronix benchmarks →
-        </a>
-      </article>
-
-      <!-- Card C (5 cols): Windows 11 RemoteApp + Steam/Proton -->
-      <article class="fos-3d-card lg:col-span-5 flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 sm:p-8 shadow-xs hover:border-violet-400/60 transition-colors">
-        <div>
-          <span class="inline-flex items-center rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-            Windows &amp; Gaming
-          </span>
-          <h3 class="mt-4 font-display text-xl sm:text-2xl font-semibold text-[#13002f] dark:text-[#faeeff]">
-            Windows 11 apps &amp; Steam side-by-side
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
-            Run Windows 11 Pro inside an isolated KVM guest streamed as native desktop windows via <strong>FreeRDP3 RemoteApp</strong>, plus preconfigured <strong>Steam &amp; Proton</strong> gaming.
-          </p>
-        </div>
-        <div class="mt-6 grid grid-cols-2 gap-2.5 text-xs">
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3">
-            <p class="font-mono font-semibold text-violet-700 dark:text-violet-300">/@winmode</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">nocow Btrfs VM disk</p>
-          </div>
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3">
-            <p class="font-mono font-semibold text-fuchsia-700 dark:text-fuchsia-300">Auto-Yield</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">AI throttles in games</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card D (7 cols): Hardened & Self-Healing -->
-      <article class="fos-3d-card lg:col-span-7 flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 sm:p-8 shadow-xs hover:border-violet-400/60 transition-colors">
-        <div>
-          <span class="inline-flex items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
-            Hardened &amp; Self-Healing
-          </span>
-          <h3 class="mt-4 font-display text-xl sm:text-2xl font-semibold text-[#13002f] dark:text-[#faeeff]">
-            Kernel-enforced sandboxing &amp; automatic rollback
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
-            Every system layer is built to recover cleanly and confine untrusted actions without slowing down everyday work.
-          </p>
-        </div>
-        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3.5">
-            <p class="font-semibold text-[#13002f] dark:text-[#faeeff]">Kicksecure + AppArmor</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">Hardened sysctl defaults and mandatory access profiles via <code class="font-mono">featheros-protect</code>.</p>
-          </div>
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3.5">
-            <p class="font-semibold text-[#13002f] dark:text-[#faeeff]">Agent Capability Sandbox</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">Landlock, seccomp-bpf, cgroups v2 &amp; SHA-256 hash-chained <code class="font-mono">agent-ledger.jsonl</code>.</p>
-          </div>
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3.5">
-            <p class="font-semibold text-[#13002f] dark:text-[#faeeff]">LUKS2 + Argon2id Encryption</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">Calamares guided disk encryption with generated recovery key support.</p>
-          </div>
-          <div class="rounded-xl border border-violet-200/70 dark:border-white/10 bg-[#faf8ff] dark:bg-[#13002f] p-3.5">
-            <p class="font-semibold text-[#13002f] dark:text-[#faeeff]">Btrfs GRUB Rollback</p>
-            <p class="mt-1 text-[#6a5c85] dark:text-[#bdb8c5]">Revert broken upgrades directly from GRUB while keeping <code class="font-mono">/@home</code> intact.</p>
-          </div>
-        </div>
-      </article>
+      <div class="divide-y divide-violet-200/80 border-y border-violet-200/80 dark:divide-white/10 dark:border-white/10">
+        {capabilities.map((item) => (
+          <article class="grid gap-3 py-7 sm:grid-cols-[70px_210px_1fr] sm:items-start sm:gap-5">
+            <p class="font-mono text-xs font-semibold text-violet-700 dark:text-violet-300">{item.number}</p>
+            <h3 class="font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
+            <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{item.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Stage 4: Guided Journey Flow (Download → Verify → Install → OOBE) -->
-  <section class="border-y border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#160336]/70">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-10">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-          Getting Started Flow
+  <!-- Measured performance -->
+  <section class="border-y border-violet-200/70 bg-[#f4f1fb] dark:border-white/10 dark:bg-[#160336]/70">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+          Measured November 2026
         </p>
-        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]">
-          From download to first boot in minutes
+        <p class="mt-5 font-mono text-6xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-7xl">
+          5.52
+        </p>
+        <p class="mt-2 text-sm font-semibold text-violet-700 dark:text-violet-300">seconds to graphical.target</p>
+        <p class="mt-5 max-w-sm text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">
+          The result is part of a repeatable benchmark set, not a best-case visual claim.
+        </p>
+        <a href="/explore/#benchmarks" class="mt-6 inline-block text-sm font-semibold text-violet-700 underline decoration-violet-300 underline-offset-8 dark:text-violet-300">
+          Compare all systems →
+        </a>
+      </div>
+
+      <div class="space-y-4 lg:pt-2">
+        {bootBars.map((row) => {
+          const pct = Math.max(8, Math.round((row.value / maxBootVal) * 100));
+          return (
+            <div class="grid grid-cols-[130px_1fr_64px] items-center gap-3 text-xs sm:grid-cols-[170px_1fr_64px]">
+              <span class={row.isFeather ? 'font-bold text-violet-700 dark:text-violet-300' : 'text-[#524769] dark:text-[#bdb8c5]'}>
+                {row.system}
+              </span>
+              <div class="h-2 overflow-hidden bg-violet-200/60 dark:bg-white/10">
+                <div
+                  class={row.isFeather ? 'h-full bg-violet-600 dark:bg-violet-300' : 'h-full bg-violet-300/80 dark:bg-white/25'}
+                  style={`width: ${pct}%`}
+                />
+              </div>
+              <span class="text-right font-mono font-semibold text-[#13002f] dark:text-[#faeeff]">{row.display}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation route -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+          Installation route
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-semibold leading-tight text-[#13002f] dark:text-[#faeeff] sm:text-5xl">
+          Four steps from archive to desktop.
         </h2>
       </div>
 
-      <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {journeySteps.map((step) => (
-          <li class="rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-5 shadow-xs">
-            <span class="inline-flex h-7 items-center rounded-full bg-violet-500/15 border border-violet-400/30 px-2.5 font-mono text-xs font-bold text-violet-700 dark:text-violet-200">
-              {step.num}
-            </span>
-            <h3 class="mt-3.5 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">{step.title}</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#524769] dark:text-[#bdb8c5]">{step.desc}</p>
+      <ol class="grid grid-cols-1 border-t border-violet-200/80 dark:border-white/10 sm:grid-cols-2">
+        {installSteps.map((step, index) => (
+          <li class="border-b border-violet-200/80 py-6 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 dark:border-white/10">
+            <div class="flex gap-4">
+              <span class="font-mono text-xs font-semibold text-violet-700 dark:text-violet-300">0{index + 1}</span>
+              <div>
+                <h3 class="font-display text-lg font-semibold text-[#13002f] dark:text-[#faeeff]">{step.title}</h3>
+                <p class="mt-1 text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{step.text}</p>
+              </div>
+            </div>
           </li>
         ))}
       </ol>
+    </div>
 
-      {artifact && (
+    {artifact && (
+      <div class="mt-10">
         <QuickStartTabs
           client:visible
           filename={artifact.filename}
@@ -380,92 +317,50 @@ const pathways = [
           partB={artifact.parts[1]?.name ?? `${artifact.filename}.part.ab`}
           version={releases.latestStable}
         />
-      )}
-    </div>
-  </section>
-
-  <!-- Stage 5: Role-Based Pathway Strip ("Pick Your Path") -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-10 max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-        Pick Your Path
-      </p>
-      <h2 class="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]">
-        Jump straight to what matters to you
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-      {pathways.map((item) => (
-        <a
-          href={item.href}
-          class="group flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 shadow-xs transition-all hover:border-violet-400/70 hover:-translate-y-0.5"
-        >
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-              {item.role}
-            </p>
-            <h3 class="mt-2.5 font-display text-lg font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
-              {item.title}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
-              {item.desc}
-            </p>
-          </div>
-          <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
-            {item.cta}
-            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- Stage 6: Final Gradient Studio CTA Banner -->
-  <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#13002f] px-6 py-14 sm:px-12 sm:py-20 text-center shadow-2xl">
-      <img
-        src="/assets/gradient-wave-mid.svg"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none select-none absolute -bottom-24 left-1/2 w-[125%] max-w-none -translate-x-1/2 opacity-75 mix-blend-lighten"
-      />
-      <img
-        src="/assets/gradient-wave-glow.svg"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none select-none absolute -bottom-16 left-1/2 w-[115%] max-w-none -translate-x-1/2 opacity-70 mix-blend-plus-lighter"
-      />
-      <div class="relative z-10">
-        <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#faeeff]">
-          Ready to run AI-native Linux locally?
-        </h2>
-        <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[#bdb8c5]">
-          Download FeatherOS v{releases.latestStable} with bundled offline models, built-in NVMe/VMD storage drivers, and a complete 13-step first-boot wizard.
-        </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <a
-            href="/download/"
-            class="rounded-full border border-white/80 bg-[#1a073a]/70 px-7 py-3 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-[#1a073a] transition-colors"
-          >
-            Download FeatherOS v{releases.latestStable}
-          </a>
-          <a
-            href="/docs/"
-            class="rounded-full border border-white/20 bg-white/10 px-7 py-3 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-white/20 transition-colors"
-          >
-            Browse Documentation
-          </a>
-          <a
-            href="https://github.com/nivas4506/FeatherOS"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full px-5 py-3 font-display text-sm font-medium text-[#e9d5ff] hover:text-white transition-colors"
-          >
-            GitHub Repo →
-          </a>
-        </div>
       </div>
+    )}
+  </section>
+
+  <!-- Audience routes -->
+  <section class="border-t border-violet-200/70 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3">
+        {audiences.map((item, index) => (
+          <a
+            href={item.href}
+            class:list={[
+              'group min-h-[280px] border-violet-200/80 p-6 transition-colors hover:bg-violet-50 dark:border-white/10 dark:hover:bg-white/5 sm:p-8',
+              index > 0 ? 'border-t md:border-l md:border-t-0' : '',
+            ]}
+          >
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">{item.label}</p>
+            <h2 class="mt-8 font-display text-2xl font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h2>
+            <p class="mt-3 max-w-xs text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{item.text}</p>
+            <p class="mt-8 text-sm font-semibold text-violet-700 dark:text-violet-300">
+              {item.cta} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-[#13002f] text-[#faeeff]">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:flex-row sm:items-end sm:px-6 lg:px-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">FeatherOS v{releases.latestStable}</p>
+        <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">
+          Start with the system. Keep your data local.
+        </h2>
+      </div>
+      <a
+        href="/download/"
+        class="inline-flex shrink-0 items-center gap-8 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15"
+      >
+        Get FeatherOS
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 </MarketingLayout>
