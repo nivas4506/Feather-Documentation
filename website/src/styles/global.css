@@ -1,0 +1,95 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-accent-50: #f0fdfa;
+  --color-accent-100: #ccfbf1;
+  --color-accent-200: #99f6e4;
+  --color-accent-300: #5eead4;
+  --color-accent-400: #2dd4bf;
+  --color-accent-500: #14b8a6;
+  --color-accent-600: #0d9488;
+  --color-accent-700: #0f766e;
+  --color-accent-800: #115e59;
+  --color-accent-900: #134e4a;
+  --color-accent-950: #042f2e;
+
+  --color-spark-400: #fbbf24;
+  --color-spark-500: #f59e0b;
+  --color-spark-600: #d97706;
+}
+
+@layer base {
+  :root {
+    --fos-bg: #f8fafc;
+    --fos-surface: #ffffff;
+    --fos-surface-muted: #f1f5f9;
+    --fos-border: #e2e8f0;
+    --fos-text: #0f172a;
+    --fos-text-muted: #475569;
+    --fos-accent: #0d9488;
+    --fos-accent-strong: #059669;
+    --fos-spark: #d97706;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    --fos-bg: #060a10;
+    --fos-surface: #0b131e;
+    --fos-surface-muted: #111c2b;
+    --fos-border: #1e2d3f;
+    --fos-text: #f1f5f9;
+    --fos-text-muted: #94a3b8;
+    --fos-accent: #2dd4bf;
+    --fos-accent-strong: #14b8a6;
+    --fos-spark: #fbbf24;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.fos-body {
+  background-color: var(--fos-bg);
+  color: var(--fos-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fos-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 148, 136, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+:root[data-theme='dark'] .fos-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 184, 166, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.08) 1px, transparent 1px);
+}

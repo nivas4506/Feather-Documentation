@@ -1,0 +1,135 @@
+{
+  "apps": [
+    {
+      "id": "feather-assistant",
+      "name": "Feather AI Assistant",
+      "category": "AI & Voice",
+      "icon": "sparkles",
+      "badge": "Meta+A · Offline",
+      "summary": "Full GTK3 multi-turn AI chat with local Qwen2.5-0.5B SLM, SmolVLM-256M screen vision, clipboard context, and user-confirmed /run & /agent execution."
+    },
+    {
+      "id": "feather-hud",
+      "name": "Feather HUD",
+      "category": "AI & Voice",
+      "icon": "terminal",
+      "badge": "Meta+Space",
+      "summary": "Floating system prompt bar communicating with featherd over /run/feather/ai.sock with streaming replies and zero cloud dependency."
+    },
+    {
+      "id": "feather-rag-voice",
+      "name": "Feather RAG & Voice",
+      "category": "AI & Voice",
+      "icon": "mic",
+      "badge": "whisper.cpp",
+      "summary": "Offline speech-to-text (featheros-voice), local document chunking & ranked retrieval (feather-rag), and feather-model GGUF manager."
+    },
+    {
+      "id": "windows-mode",
+      "name": "Windows 11 Mode",
+      "category": "Windows & Gaming",
+      "icon": "layers",
+      "badge": "KVM + FreeRDP3",
+      "summary": "Automated Windows 11 Pro KVM guest with USB passthrough, shared folders, idle hibernation, and seamless side-by-side RemoteApp windows."
+    },
+    {
+      "id": "steam-proton",
+      "name": "Steam & Proton",
+      "category": "Windows & Gaming",
+      "icon": "gamepad",
+      "badge": "featheros-proton",
+      "summary": "Preconfigured gaming layer with Vulkan, Mesa/NVIDIA drivers, and feather-kernel-guard auto-yield so background AI throttles during play."
+    },
+    {
+      "id": "featheros-store",
+      "name": "FeatherOS Store",
+      "category": "Desktop & Apps",
+      "icon": "package",
+      "badge": "AppStream + Flathub",
+      "summary": "Offline-ready software center pre-seeded with Debian DEP-11 AppStream and Flathub catalogs plus clean APT & PackageKit integration."
+    },
+    {
+      "id": "kde-shell-suite",
+      "name": "FeatherOS Desktop Suite",
+      "category": "Desktop & Apps",
+      "icon": "layout",
+      "badge": "KDE Plasma 6",
+      "summary": "Wayland Plasma 6 shell, Settings, Files, Terminal, Mail, Notes, Music, Videos, PDF, Office, and Task Manager unified with Feather branding."
+    },
+    {
+      "id": "hardened-recovery",
+      "name": "Security & Auto-Rollback",
+      "category": "Security & System",
+      "icon": "shield",
+      "badge": "LUKS2 + Btrfs",
+      "summary": "Kicksecure security-misc, AppArmor profiles, Landlock + seccomp agent sandbox, SHA-256 audit ledger, and Btrfs snapshot rollback."
+    }
+  ],
+  "packageCount": 48,
+  "packageGroups": [
+    {
+      "category": "AI & Voice",
+      "packages": ["featheros-ai", "featheros-llama", "featheros-voice"]
+    },
+    {
+      "category": "Desktop & Shell",
+      "packages": [
+        "featheros-base",
+        "featheros-branding",
+        "featheros-desktop",
+        "featheros-desktop-view",
+        "featheros-edgewidgets",
+        "featheros-fluent-icons",
+        "featheros-launch",
+        "featheros-overlays",
+        "featheros-shell",
+        "featheros-system-dialogs",
+        "featheros-ui",
+        "featheros-welcome"
+      ]
+    },
+    {
+      "category": "Native Apps",
+      "packages": [
+        "featheros-archive",
+        "featheros-files",
+        "featheros-mail",
+        "featheros-music",
+        "featheros-notes",
+        "featheros-office",
+        "featheros-pdf",
+        "featheros-store",
+        "featheros-taskmanager",
+        "featheros-terminal",
+        "featheros-videos"
+      ]
+    },
+    {
+      "category": "Windows & Gaming",
+      "packages": ["featheros-appbridge", "featheros-proton", "featheros-rdp", "featheros-winmode"]
+    },
+    {
+      "category": "Security & Recovery",
+      "packages": ["featheros-backup", "featheros-protect", "featheros-recovery", "featheros-report"]
+    },
+    {
+      "category": "System, Hardware & Installer",
+      "packages": [
+        "featheros-captdriver",
+        "featheros-capture",
+        "featheros-cooler",
+        "featheros-helpers",
+        "featheros-installer",
+        "featheros-lighting",
+        "featheros-link",
+        "featheros-live",
+        "featheros-portal",
+        "featheros-remote",
+        "featheros-settings",
+        "featheros-setup",
+        "featheros-startup",
+        "featheros-zlib-ng"
+      ]
+    }
+  ]
+}

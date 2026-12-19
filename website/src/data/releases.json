@@ -1,0 +1,330 @@
+{
+  "latestStable": "2.6.0",
+  "isSampleData": false,
+  "repoUrl": "https://github.com/nivas4506/FeatherOS",
+  "channels": [
+    {
+      "id": "stable",
+      "label": "Stable",
+      "description": "Official FeatherOS desktop releases built on Debian 13 (Trixie), KDE Plasma 6, and custom Linux 7.3.4.",
+      "releases": [
+        {
+          "version": "2.6.0",
+          "isoBuild": "0.1.29",
+          "codename": "NVMe & OOBE",
+          "releaseDate": "2026-12-15",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.6.0",
+          "notesUrl": "/docs/changelog/#260--nvme--oobe",
+          "highlights": [
+            "Built-in Kernel 7.3.4 storage drivers: NVMe, Intel VMD, SATA AHCI, eMMC/SD, and USB UAS",
+            "Fixed local Qwen2.5-0.5B inference in featherd with 30s /health polling and llama.cpp b13171 flags",
+            "Lowered minimum disk requirement to 20 GB (23 GB free for Windows dual boot)",
+            "Complete 13-step first-boot OOBE onboarding wizard (featheros-welcome + featheros-setup)"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.6.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.29-amd64.iso",
+              "size": "3.09 GiB",
+              "sizeBytes": 3315943424,
+              "sha256": "347eccd0ef42da14c83bb5da2df504ca307e51ddfcd4e20478b8a66a3e4eb709",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.6.0/featheros-0.1.29-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.6.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.29-amd64.iso.part.aa",
+                  "size": "1.58 GiB",
+                  "sizeBytes": 1700000000,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.6.0/featheros-0.1.29-amd64.iso.part.aa",
+                  "sha256": "efd50eeca9875e4c39207a568adcd33f7bff5cbb00625d427acd1c1ca7cdc676"
+                },
+                {
+                  "name": "featheros-0.1.29-amd64.iso.part.ab",
+                  "size": "1.50 GiB",
+                  "sizeBytes": 1615943424,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.6.0/featheros-0.1.29-amd64.iso.part.ab",
+                  "sha256": "959d1ad08a7044d5c8474644c5c07bd85d41294387432c8a695d6c6847b80130"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.5.0",
+          "isoBuild": "0.1.28",
+          "codename": "Offline Store",
+          "releaseDate": "2026-12-15",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.5.0",
+          "notesUrl": "/docs/changelog/#250--offline-store",
+          "highlights": [
+            "Offline-ready FeatherOS Store with pre-seeded Debian DEP-11 AppStream and Flathub metadata",
+            "Clean APT sources and PackageKit catalog refresh against Debian, Kicksecure, Brave, and Flathub",
+            "Added Feather AI Assistant, HUD, Files, Calendar, Task Manager, and Windows Mode to Store catalog",
+            "Start menu pagination dots and duplicate launcher cleanup"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.5.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.28-amd64.iso",
+              "size": "3.08 GiB",
+              "sizeBytes": 3307974656,
+              "sha256": "44b136a7465c4ccfbdcd3731c758ffc36a6390e7fa28e03e3459a6ce15bb50a6",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.5.0/featheros-0.1.28-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.5.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.28-amd64.iso.part.aa",
+                  "size": "1.58 GiB",
+                  "sizeBytes": 1700000000,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.5.0/featheros-0.1.28-amd64.iso.part.aa",
+                  "sha256": "c2348de726299af3af0780c4f0e6c0e7f85580d0213663c68f1580f8c9cd0477"
+                },
+                {
+                  "name": "featheros-0.1.28-amd64.iso.part.ab",
+                  "size": "1.50 GiB",
+                  "sizeBytes": 1607974656,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.5.0/featheros-0.1.28-amd64.iso.part.ab",
+                  "sha256": "c0c58308fbb7a565838a5bfc1ad08293abb72d203aedb2f97b498ff338963f58"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.4.0",
+          "isoBuild": "0.1.27",
+          "codename": "Adaptive Installer",
+          "releaseDate": "2026-12-14",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.4.0",
+          "notesUrl": "/docs/changelog/#240--adaptive-installer",
+          "highlights": [
+            "Hardware-adaptive Calamares installer writing /etc/featheros/hardware-profile.json",
+            "Intel-only i915.enable_psr=0 and RAM-scaled featherd.service systemd drop-ins",
+            "Pinned Feather AI Assistant (Meta+A) and Feather HUD (Meta+Space) on dock and Start Menu"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.4.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.27-amd64.iso",
+              "size": "3.02 GiB",
+              "sizeBytes": 3242651648,
+              "sha256": "ae9e483d48a970f6d431fedc8e6628182d2492e819ec190bbf4cde80163b4e6d",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.4.0/featheros-0.1.27-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.4.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.aa",
+                  "size": "1.61 GiB",
+                  "sizeBytes": 1730150400,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.4.0/featheros-0.1.27-amd64.iso.part.aa",
+                  "sha256": "ce4f7929a44313772cfd818127680b45529d15eacb9075019e497a583e6fa012"
+                },
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.ab",
+                  "size": "1.41 GiB",
+                  "sizeBytes": 1512501248,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.4.0/featheros-0.1.27-amd64.iso.part.ab",
+                  "sha256": "dae694d812a8a9ab45bcfa2a9ad6646a895800c559a2ba34ef66d99677135dbd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.3.0",
+          "isoBuild": "0.1.27",
+          "codename": "Laptop Drivers",
+          "releaseDate": "2026-12-14",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.3.0",
+          "notesUrl": "/docs/changelog/#230--laptop-drivers",
+          "highlights": [
+            "Laptop Wi-Fi (rtw89, iwlwifi, mt7921e, ath11k/ath12k), Bluetooth, SOF audio & touchpad drivers",
+            "Loadable i915, xe, amdgpu, radeon & nouveau modules with i915.enable_psr=0 flicker fix",
+            "Final Feather + Spark vector logo cleanup across boot splash and QML surfaces"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.3.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.27-amd64.iso",
+              "size": "3.02 GiB",
+              "sizeBytes": 3242647552,
+              "sha256": "9585b98fb3e0a6bb40515d4d65a4b964fb88f15512901f2a970533467b29c355",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.3.0/featheros-0.1.27-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.3.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.aa",
+                  "size": "1.61 GiB",
+                  "sizeBytes": 1730150400,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.3.0/featheros-0.1.27-amd64.iso.part.aa",
+                  "sha256": "f054a785c0c09585953e8bd200cb714e11ea66d089a066c1d2a481c7e1c95425"
+                },
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.ab",
+                  "size": "1.41 GiB",
+                  "sizeBytes": 1512497152,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.3.0/featheros-0.1.27-amd64.iso.part.ab",
+                  "sha256": "161f5075af7893336d50a85cdaeffc824bb3f460c20cdbf86e55039558424077"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.2.0",
+          "isoBuild": "0.1.27",
+          "codename": "Offline AI",
+          "releaseDate": "2026-12-13",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.2.0",
+          "notesUrl": "/docs/changelog/#220--offline-ai",
+          "highlights": [
+            "Bundled llama.cpp (b13171) with Qwen2.5-0.5B-Instruct SLM and SmolVLM-256M-Instruct VLM",
+            "100% offline inference out of the box under /usr/share/feather/models/",
+            "Added feather-model CLI manager and feather-capture screen inspection"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.2.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.27-amd64.iso",
+              "size": "2.88 GiB",
+              "sizeBytes": 3092838400,
+              "sha256": "5f3b41910a34e6f814dc34b1a18d4e9650fd0603913b314c9dc0ff1e4958a93a",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.2.0/featheros-0.1.27-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.2.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.aa",
+                  "size": "1.51 GiB",
+                  "sizeBytes": 1625292800,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.2.0/featheros-0.1.27-amd64.iso.part.aa",
+                  "sha256": "8e79f87460d9d118bd8cbb7bfec4a82ab31af413f0e7965128670d3f45ceaff8"
+                },
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.ab",
+                  "size": "1.37 GiB",
+                  "sizeBytes": 1467545600,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.2.0/featheros-0.1.27-amd64.iso.part.ab",
+                  "sha256": "717e5adc18626dd19b9ac6bd59802c55b05f6b2fd86b87162345530d18566f05"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.1.0",
+          "isoBuild": "0.1.27",
+          "codename": "Agentic Kernel",
+          "releaseDate": "2026-12-12",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.1.0",
+          "notesUrl": "/docs/changelog/#210--agentic-kernel",
+          "highlights": [
+            "Agentic Kernel primitives: eBPF/BTF, Landlock, seccomp-bpf, cgroups v2, sched_ext, io_uring, TPM 2.0",
+            "feather-agent-exec sandbox with SHA-256 hash-chained agent-ledger.jsonl audit trail",
+            "feather-kernel-guard auto-yield daemon and Boot Doctor diagnostics"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.1.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.27-amd64.iso",
+              "size": "2.17 GiB",
+              "sizeBytes": 2329487360,
+              "sha256": "59891bef26016825165e86f4f612a6b8812261010dcb4e65abe6c28a52a2b89f",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.1.0/featheros-0.1.27-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.1.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.aa",
+                  "size": "1.17 GiB",
+                  "sizeBytes": 1258291200,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.1.0/featheros-0.1.27-amd64.iso.part.aa",
+                  "sha256": "5896e9357fb84adf6871c97f142c546f3f7e627b94d81f96aa581cd7a961c334"
+                },
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.ab",
+                  "size": "1.00 GiB",
+                  "sizeBytes": 1071196160,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.1.0/featheros-0.1.27-amd64.iso.part.ab",
+                  "sha256": "0e08375103a3251642906d0a886161eb430902f31fac09d1f8f5097fbaaa93fd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "version": "2.0.0",
+          "isoBuild": "0.1.27",
+          "codename": "Trixie Foundation",
+          "releaseDate": "2026-12-07",
+          "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.0.0",
+          "notesUrl": "/docs/changelog/#200--trixie-foundation",
+          "highlights": [
+            "Rebuilt on Debian 13 (Trixie) + KDE Plasma 6 + SDDM with GPL-3.0 licensing",
+            "Custom linux-image-7.3.4-featheros kernel replacing stock Debian 6.12",
+            "Windows 11 Pro KVM + FreeRDP3 RemoteApp mode, Steam/Proton, Kicksecure, LUKS2 & Btrfs recovery"
+          ],
+          "artifacts": [
+            {
+              "id": "v2.0.0-desktop-amd64",
+              "edition": "Desktop",
+              "arch": "x86_64",
+              "archLabel": "x86_64 (amd64 Hybrid BIOS/UEFI ISO)",
+              "format": "Split ISO (2 parts)",
+              "filename": "featheros-0.1.27-amd64.iso",
+              "size": "2.17 GiB",
+              "sizeBytes": 2328350720,
+              "sha256": "267a86a30a336c4bb66fc03112f6817b28210eec23b5ca49faad04a0ddc68806",
+              "checksumUrl": "https://github.com/nivas4506/FeatherOS/releases/download/v2.0.0/featheros-0.1.27-amd64.iso.sha256",
+              "releaseUrl": "https://github.com/nivas4506/FeatherOS/releases/tag/v2.0.0",
+              "parts": [
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.aa",
+                  "size": "1.86 GiB",
+                  "sizeBytes": 1992294400,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.0.0/featheros-0.1.27-amd64.iso.part.aa",
+                  "sha256": "ff0aa050fb173e1b293649d28c85f56cb2337175eb81f18983ac6e06aa0022f1"
+                },
+                {
+                  "name": "featheros-0.1.27-amd64.iso.part.ab",
+                  "size": "320 MiB",
+                  "sizeBytes": 336056320,
+                  "url": "https://github.com/nivas4506/FeatherOS/releases/download/v2.0.0/featheros-0.1.27-amd64.iso.part.ab",
+                  "sha256": "3dcf5f9cbebce8a163df4c792c57e473a5d31ea254c913e56a09421021ab4c20"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beta",
+      "label": "Beta / Nightly",
+      "description": "Pre-release builds and automated CI ISO snapshots appear here when published on GitHub Releases.",
+      "releases": []
+    }
+  ]
+}

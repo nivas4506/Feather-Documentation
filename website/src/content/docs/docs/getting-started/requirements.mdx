@@ -1,0 +1,23 @@
+---
+title: System Requirements
+description: Verified hardware requirements and driver coverage for FeatherOS v2.6.0.
+---
+
+Starting in **v2.6.0**, FeatherOS lowers its minimum disk requirement from `40 GB` to **`20 GB`** (`23 GB` free for Windows dual boot) and compiles modern laptop storage drivers directly into the kernel.
+
+## Hardware Matrix
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| **Architecture** | 64-bit `x86_64` (`amd64`) | Quad-core `x86_64` with KVM virtualization (for Windows Mode) |
+| **Memory (RAM)** | `2 GB` | `4 GB+` (`8 GB+` recommended for Windows Mode & larger AI models) |
+| **Storage** | `20 GB` free (`23 GB` dual boot) | `25 GB+` NVMe / SSD |
+| **Firmware** | UEFI or Legacy BIOS | 64-bit UEFI (disable **Secure Boot** for live USB boot) |
+| **USB Media** | `4 GB` USB stick | `8 GB+` USB 3.0 flash drive |
+
+## Built-in Hardware Driver Support (`Linux 7.3.4`)
+
+- **Storage (`v2.6.0`):** `CONFIG_BLK_DEV_NVME`, `CONFIG_NVME_CORE`, `CONFIG_NVME_MULTIPATH`, `CONFIG_VMD` (Intel Volume Management Device), `CONFIG_SATA_AHCI`, `CONFIG_MMC_SDHCI_PCI` (eMMC/SD), and `CONFIG_USB_UAS`.
+- **Wi-Fi & Bluetooth (`v2.3.0+`):** Compressed `.zst`/`.xz` firmware loading, `rtw89` (`8852be`/`8852ae`/`8852ce`/`8922ae`), `rtw88`, `iwlwifi`/`iwlmvm`, `mt7921e`/`mt7925e`, `ath10k`/`ath11k`/`ath12k`, `btusb`/`btrtl`.
+- **Graphics (`v2.3.0+`):** Loadable `i915`, `xe`, `amdgpu`, `radeon`, and `nouveau` modules (`=m`), with Intel-only `i915.enable_psr=0` flicker prevention.
+- **Audio & Input:** Intel SOF audio and `i2c-hid-acpi` + `hid-multitouch` touchpads.

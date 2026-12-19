@@ -1,0 +1,25 @@
+---
+title: 4-Tier Architecture
+description: Detailed specification of FeatherOS's four-tier system stack from Linux 7.3.4 up to KDE Plasma 6 and Windows Mode.
+---
+
+Source specification: [`docs/FEATHEROS_ARCHITECTURE.md`](https://github.com/nivas4506/FeatherOS/blob/main/docs/FEATHEROS_ARCHITECTURE.md).
+
+## Tier 1 — Custom Linux `7.3.4` Kernel (`kernel/`)
+- Packaged as `linux-image-7.3.4-featheros` (replacing Debian's stock `6.12` kernel).
+- Built from `kernel/kernel-featheros.config` + `kernel/kernel-featheros-debian.config`.
+- Enables `systemd` cgroup v2, `dracut` (`dmsquash-live`), `KVM`, `VirtIO`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `EFI_STUB`, `zRAM`, **Agentic Kernel** primitives (`eBPF` + `BTF`, `PSI`, `Landlock`, `seccomp`, `sched_ext`, `fanotify`, `io_uring`, `TPM 2.0`), and `v2.6.0` storage drivers (`NVMe`, `Intel VMD`, `SATA AHCI`, `eMMC/SD`, `USB UAS`).
+
+## Tier 2 — Hardened Debian 13 Base & Recovery
+- Bootstrapped with `mmdebstrap` (`trixie`, `trixie-updates`, `trixie-backports`, `trixie-security`, Kicksecure, Brave, Mullvad, plus local `featheros-*` repo).
+- `featheros-protect`: Kicksecure `security-misc` + AppArmor profiles.
+- `featheros-recovery`: Btrfs subvolumes + GRUB snapshot rollback.
+
+## Tier 3 — FeatherOS Local AI Subsystem (`src/` → `packages/featheros-ai`)
+- **`featherd` (`src/ai-daemon/featherd.c`):** Listens on `/run/feather/ai.sock`, dispatches streaming JSON-RPC to `llama.cpp` (`b13171`), polls `/health` HTTP `200` up to 30s, and unloads after `300s` idle.
+- **`feather-ai`, `feather-rag`, `feather-hud`, `feather-assistant`:** CLI, indexed RAG, floating prompt bar, and GTK3 multi-turn chat.
+- **`<feather/ai.h>`:** Public C SDK header (see `examples/feather-sdk/`).
+- **`feather-agent-exec` & `feather-kernel-guard`:** Capability sandbox + SHA-256 ledger + PSI/thermal auto-yield daemon.
+
+## Tier 4 — KDE Plasma 6 Desktop, Windows Mode & Apps (`packages/`)
+- **48 native Debian source packages** (`featheros-*`) including SDDM + Plasma 6 shell, Settings, Files, Store, Terminal, Task Manager, Voice (`whisper.cpp`), Mail, Notes, Office, Steam/Proton, Calamares installer, 13-step OOBE, and Windows 11 Pro RemoteApp.

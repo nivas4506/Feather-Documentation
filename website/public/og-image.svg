@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060a10" />
+      <stop offset="1" stop-color="#0b131e" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 120) rotate(135) scale(560)">
+      <stop stop-color="#14b8a6" stop-opacity="0.30" />
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 560) rotate(45) scale(480)">
+      <stop stop-color="#fbbf24" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mint" x1="18" y1="82" x2="82" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#059669" />
+      <stop offset="0.55" stop-color="#14b8a6" />
+      <stop offset="1" stop-color="#5eead4" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#canvas)" />
+  <rect width="1200" height="630" fill="url(#glow1)" />
+  <rect width="1200" height="630" fill="url(#glow2)" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" stroke="#14b8a6" stroke-opacity="0.28" stroke-width="2" fill="#0b131e" fill-opacity="0.7" />
+  <g transform="translate(120 128) scale(1.05)">
+    <circle cx="50" cy="50" r="46" fill="#060a10" stroke="#14b8a6" stroke-opacity="0.4" stroke-width="1.5"/>
+    <path d="M21 56A30 30 0 0 1 68 24" fill="none" stroke="#14b8a6" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+    <path d="M77 19C56 20 39 32 32 52C38 49 45 48 51 48C41 53 33 61 29 71L23 82L27 83L34 72C49 72 64 62 71 45C65 46 60 47 56 47C66 40 74 30 77 19Z" fill="url(#mint)"/>
+    <path d="M27 79C39 61 54 43 72 25" fill="none" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M27 25L29.8 31.2L36 34L29.8 36.8L27 43L24.2 36.8L18 34L24.2 31.2Z" fill="#fbbf24"/>
+  </g>
+  <text x="120" y="320" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="800" letter-spacing="-2">FeatherOS</text>
+  <text x="120" y="380" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">AI-Native Desktop Linux · Custom Linux 7.3.4 · KDE Plasma 6 · Windows 11 RemoteApp</text>
+  <g transform="translate(120 442)">
+    <rect width="180" height="48" rx="24" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.45" />
+    <text x="90" y="31" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Linux 7.3.4</text>
+    <rect x="200" width="210" height="48" rx="24" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-opacity="0.45" />
+    <text x="305" y="31" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Offline Local AI</text>
+    <rect x="430" width="215" height="48" rx="24" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45" />
+    <text x="537" y="31" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Debian 13 Trixie</text>
+    <rect x="665" width="215" height="48" rx="24" fill="#0d9488" fill-opacity="0.18" stroke="#2dd4bf" stroke-opacity="0.45" />
+    <text x="772" y="31" text-anchor="middle" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="20" font-weight="600">v2.6.0 · GPL-3.0</text>
+  </g>
+</svg>

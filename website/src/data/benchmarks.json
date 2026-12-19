@@ -1,0 +1,130 @@
+{
+  "isReferenceTarget": false,
+  "testedDate": "November 2026",
+  "methodology": "Measured across 3-run Phoronix Test Suite passes and systemd-analyze boot timings (benchmarks/results/ in nivas4506/FeatherOS). FeatherOS ran on Btrfs (0.1 Beta 2, build 775, Linux 7.2) without Windows Mode active. Note: small 4k random writes and SQLite are slower on Btrfs than ext4 because Btrfs checksums every block to enable snapshot rollback.",
+  "metrics": [
+    {
+      "id": "boot-time",
+      "label": "Cold Boot to Graphical Target",
+      "unit": "s",
+      "lowerIsBetter": true,
+      "featherDisplay": "5.52 s",
+      "note": "systemd-analyze total boot time (kernel + initrd + userspace). Windows 11 reports Event 100 BootTime_ms.",
+      "comparisons": [
+        { "system": "FeatherOS", "value": 5.52, "display": "5.52 s", "isFeather": true },
+        { "system": "Ubuntu 26.04.1", "value": 6.46, "display": "6.46 s", "isFeather": false },
+        { "system": "CachyOS", "value": 14.84, "display": "14.84 s", "isFeather": false },
+        { "system": "Windows 11 Pro", "value": 20.6, "display": "20.60 s", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 26.05, "display": "26.05 s", "isFeather": false }
+      ]
+    },
+    {
+      "id": "zstd-decompress",
+      "label": "Zstd Level 19 Decompression",
+      "unit": "MB/s",
+      "lowerIsBetter": false,
+      "featherDisplay": "1,722.9 MB/s",
+      "note": "Higher is better. Measured with pts/compress-zstd (3-run average on silesia.tar).",
+      "comparisons": [
+        { "system": "FeatherOS", "value": 1722.9, "display": "1,722.9 MB/s", "isFeather": true },
+        { "system": "Ubuntu 26.04.1", "value": 1607.3, "display": "1,607.3 MB/s", "isFeather": false },
+        { "system": "Linux Mint 22.3", "value": 1605.0, "display": "1,605.0 MB/s", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 1590.8, "display": "1,590.8 MB/s", "isFeather": false },
+        { "system": "Windows 11 Pro", "value": 1577.1, "display": "1,577.1 MB/s", "isFeather": false },
+        { "system": "CachyOS", "value": 1427.7, "display": "1,427.7 MB/s", "isFeather": false }
+      ]
+    },
+    {
+      "id": "7zip-system",
+      "label": "7-Zip Compression (System)",
+      "unit": "MIPS",
+      "lowerIsBetter": false,
+      "featherDisplay": "40,413 MIPS",
+      "note": "Higher is better. Measured with system 7-Zip benchmark (Avr compression rating).",
+      "comparisons": [
+        { "system": "CachyOS", "value": 40514, "display": "40,514 MIPS", "isFeather": false },
+        { "system": "FeatherOS", "value": 40413, "display": "40,413 MIPS", "isFeather": true },
+        { "system": "Ubuntu 26.04.1", "value": 35741, "display": "35,741 MIPS", "isFeather": false },
+        { "system": "Windows 11 Pro", "value": 35333, "display": "35,333 MIPS", "isFeather": false },
+        { "system": "Linux Mint 22.3", "value": 34909, "display": "34,909 MIPS", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 34678, "display": "34,678 MIPS", "isFeather": false }
+      ]
+    },
+    {
+      "id": "kernel-compile",
+      "label": "Linux Kernel defconfig Compile",
+      "unit": "s",
+      "lowerIsBetter": true,
+      "featherDisplay": "259.4 s",
+      "note": "Lower is better. pts/build-linux-kernel-1.18.0 (3-run average, deviation 0.49%).",
+      "comparisons": [
+        { "system": "FeatherOS", "value": 259.39, "display": "259.4 s", "isFeather": true },
+        { "system": "CachyOS", "value": 260.87, "display": "260.9 s", "isFeather": false },
+        { "system": "Ubuntu 26.04.1", "value": 286.81, "display": "286.8 s", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 290.68, "display": "290.7 s", "isFeather": false },
+        { "system": "Linux Mint 22.3", "value": 292.33, "display": "292.3 s", "isFeather": false }
+      ]
+    },
+    {
+      "id": "stockfish",
+      "label": "Stockfish 19 Chess Benchmark",
+      "unit": "nodes/s",
+      "lowerIsBetter": false,
+      "featherDisplay": "5.14M n/s",
+      "note": "Higher is better. Multi-threaded CPU throughput (bench 128 4 24 default depth).",
+      "comparisons": [
+        { "system": "CachyOS", "value": 5208197, "display": "5.21M n/s", "isFeather": false },
+        { "system": "FeatherOS", "value": 5141455, "display": "5.14M n/s", "isFeather": true },
+        { "system": "Linux Mint 22.3", "value": 4900108, "display": "4.90M n/s", "isFeather": false },
+        { "system": "Ubuntu 26.04.1", "value": 4896278, "display": "4.90M n/s", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 4876652, "display": "4.88M n/s", "isFeather": false },
+        { "system": "Windows 11 Pro", "value": 4676820, "display": "4.68M n/s", "isFeather": false }
+      ]
+    },
+    {
+      "id": "openssl",
+      "label": "OpenSSL AES-256-GCM",
+      "unit": "GB/s",
+      "lowerIsBetter": false,
+      "featherDisplay": "28.63 GB/s",
+      "note": "Higher is better. pts/openssl 4-process 16 KB AES-256-GCM throughput.",
+      "comparisons": [
+        { "system": "FeatherOS", "value": 28.63, "display": "28.63 GB/s", "isFeather": true },
+        { "system": "Zorin OS 18.1", "value": 28.24, "display": "28.24 GB/s", "isFeather": false },
+        { "system": "Ubuntu 26.04.1", "value": 28.23, "display": "28.23 GB/s", "isFeather": false },
+        { "system": "CachyOS", "value": 27.97, "display": "27.97 GB/s", "isFeather": false },
+        { "system": "Windows 11 Pro", "value": 27.08, "display": "27.08 GB/s", "isFeather": false }
+      ]
+    },
+    {
+      "id": "x265",
+      "label": "x265 Bosphorus 1080p Encode",
+      "unit": "FPS",
+      "lowerIsBetter": false,
+      "featherDisplay": "47.75 FPS",
+      "note": "Higher is better. pts/x265-1.6.0 (3-run average).",
+      "comparisons": [
+        { "system": "FeatherOS", "value": 47.75, "display": "47.75 FPS", "isFeather": true },
+        { "system": "CachyOS", "value": 46.88, "display": "46.88 FPS", "isFeather": false },
+        { "system": "Ubuntu 26.04.1", "value": 46.51, "display": "46.51 FPS", "isFeather": false },
+        { "system": "Linux Mint 22.3", "value": 46.4, "display": "46.40 FPS", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 45.88, "display": "45.88 FPS", "isFeather": false }
+      ]
+    },
+    {
+      "id": "git-bench",
+      "label": "Git Common Commands",
+      "unit": "s",
+      "lowerIsBetter": true,
+      "featherDisplay": "35.83 s",
+      "note": "Lower is better. pts/git-1.1.0 (3-run average, deviation 1.07%).",
+      "comparisons": [
+        { "system": "CachyOS", "value": 33.49, "display": "33.49 s", "isFeather": false },
+        { "system": "FeatherOS", "value": 35.83, "display": "35.83 s", "isFeather": true },
+        { "system": "Ubuntu 26.04.1", "value": 42.18, "display": "42.18 s", "isFeather": false },
+        { "system": "Zorin OS 18.1", "value": 43.83, "display": "43.83 s", "isFeather": false },
+        { "system": "Linux Mint 22.3", "value": 44.0, "display": "44.00 s", "isFeather": false }
+      ]
+    }
+  ]
+}

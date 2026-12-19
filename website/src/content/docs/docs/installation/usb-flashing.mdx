@@ -1,0 +1,83 @@
+---
+title: Reassemble, Verify & Flash USB
+description: Join FeatherOS split ISO parts from GitHub Releases, verify SHA-256, and flash to a USB drive.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Because the FeatherOS ISO (`3.09 GiB` in **v2.6.0**) exceeds GitHub's `2 GiB` single-asset limit, every release publishes three files: `part.aa`, `part.ab`, and `.sha256`.
+
+## 1. Download All 3 Release Files
+
+Visit the [Download Hub](/download/) (or [GitHub Releases](https://github.com/nivas4506/FeatherOS/releases/tag/v2.6.0)) and download all three files into the **same folder**:
+
+- `featheros-0.1.29-amd64.iso.part.aa`
+- `featheros-0.1.29-amd64.iso.part.ab`
+- `featheros-0.1.29-amd64.iso.sha256`
+
+## 2. Reassemble & Verify SHA-256
+
+<Tabs>
+  <TabItem label="Linux / macOS">
+    ```bash
+    cat featheros-0.1.29-amd64.iso.part.* > featheros-0.1.29-amd64.iso
+    sha256sum -c featheros-0.1.29-amd64.iso.sha256
+    ```
+  </TabItem>
+  <TabItem label="Windows (CMD)">
+    ```cmd
+    copy /b featheros-0.1.29-amd64.iso.part.aa + featheros-0.1.29-amd64.iso.part.ab featheros-0.1.29-amd64.iso
+    certutil -hashfile featheros-0.1.29-amd64.iso SHA256
+    ```
+  </TabItem>
+  <TabItem label="Windows (PowerShell)">
+    ```powershell
+    cmd /c "copy /b featheros-0.1.29-amd64.iso.part.aa + featheros-0.1.29-amd64.iso.part.ab featheros-0.1.29-amd64.iso"
+    (Get-FileHash .\featheros-0.1.29-amd64.iso -Algorithm SHA256).Hash.ToLower() -eq "347eccd0ef42da14c83bb5da2df504ca307e51ddfcd4e20478b8a66a3e4eb709"
+    ```
+  </TabItem>
+</Tabs>
+
+Expected combined SHA-256 for **v2.6.0 (`featheros-0.1.29-amd64.iso`)**:
+
+```text
+347eccd0ef42da14c83bb5da2df504ca307e51ddfcd4e20478b8a66a3e4eb709  featheros-0.1.29-amd64.iso
+```
+
+<Aside type="caution">
+Do **not** flash the ISO if the hash does not match. Re-download the affected part and verify again.
+</Aside>
+
+## 3. Flash to USB
+
+<Tabs>
+  <TabItem label="Rufus (Windows — Recommended)">
+    <Steps>
+      1. Open **Rufus** and select your `4 GB+` USB drive.
+      2. Pick `featheros-0.1.29-amd64.iso`.
+      3. Click **START** and choose **Write in DD Image mode** when prompted.
+    </Steps>
+  </TabItem>
+  <TabItem label="balenaEtcher">
+    <Steps>
+      1. Open **balenaEtcher** on Windows, macOS, or Linux.
+      2. Select **Flash from file** → `featheros-0.1.29-amd64.iso`.
+      3. Pick your USB device and click **Flash!**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Ventoy">
+    Copy the reassembled `featheros-0.1.29-amd64.iso` onto a Ventoy-prepared USB drive's data partition.
+  </TabItem>
+  <TabItem label="dd (Linux / macOS)">
+    <Aside type="danger">
+    Verify the device node with `lsblk` (Linux) or `diskutil list` (macOS) before running `dd`.
+    </Aside>
+    ```bash
+    sudo dd bs=4M if=featheros-0.1.29-amd64.iso of=/dev/sdX status=progress oflag=sync
+    ```
+  </TabItem>
+</Tabs>
+
+<Aside type="note">
+On real PCs, **disable Secure Boot** in BIOS/UEFI before booting from the live USB.
+</Aside>

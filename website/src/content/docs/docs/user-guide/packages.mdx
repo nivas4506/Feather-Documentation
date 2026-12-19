@@ -1,0 +1,35 @@
+---
+title: Store, Models & AI CLI
+description: Install apps via FeatherOS Store/APT/Flathub, manage local GGUF models, and use Feather AI CLI tools.
+---
+
+## FeatherOS Store & APT
+
+FeatherOS configures clean APT sources against **Debian 13 (Trixie)**, **Kicksecure**, **Brave**, and **Flathub**, and pre-seeds Debian DEP-11 AppStream + Flathub metadata in `86-store-catalog.sh` so **FeatherOS Store** browses offline immediately.
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+## Using Feather AI Tools
+
+```bash
+feather-ai status
+feather-ai ask "Explain Linux zRAM in one sentence"
+feather-rag index && feather-rag "How does snapshot recovery work?"
+feather-ai diagnose
+feather-hud &          # Floating AI prompt bar (Meta+Space)
+feather-assistant &    # Full GTK3 AI Assistant + Safe Agent mode (Meta+A)
+```
+
+## Managing Local GGUF Models (`feather-model`)
+
+FeatherOS bundles **`Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`** and **`SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj`** under `/usr/share/feather/models/`. Use `feather-model` to list or install larger models:
+
+```bash
+feather-model list
+feather-model install qwen2.5-1.5b
+# Other options: smollm2-1.7b, qwen2.5-3b, smolvlm-256m
+```
+
+`featherd` automatically unloads idle models after `300s` to conserve RAM.

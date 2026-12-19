@@ -1,0 +1,74 @@
+---
+title: Changelog
+description: Complete release history for FeatherOS v2.6.0 down to v2.0.0 synced from GitHub Releases.
+---
+
+All releases below match [github.com/nivas4506/FeatherOS/releases](https://github.com/nivas4506/FeatherOS/releases) and power the [Download Hub](/download/).
+
+## 2.6.0 — NVMe & OOBE
+
+**ISO:** `featheros-0.1.29-amd64.iso` (`3.09 GiB`) · **Released:** 2026-12-15 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.6.0)
+
+- **Kernel 7.3.4 Hardware & NVMe/VMD Storage Drivers:** Built-in `CONFIG_BLK_DEV_NVME`, `CONFIG_NVME_CORE`, `CONFIG_NVME_MULTIPATH`, `CONFIG_VMD`, `CONFIG_SATA_AHCI`, `CONFIG_MMC_SDHCI_PCI`, and `CONFIG_USB_UAS`.
+- **Local AI Inference Fix (`featherd` + `Qwen2.5-0.5B-Instruct`):** Polls `GET /health` for HTTP `200` up to 30 seconds, reuses warm `llama-server`, logs real HTTP errors, and uses updated `llama.cpp b13171` CLI fallback flags.
+- **20 GB Minimum Disk Requirement & Branding Cleanup:** Lowered minimum disk threshold from `40 GB`/`45 GB` to `20 GB` (`23 GB` dual boot) and recompiled `calamares_en_GB.qm` / `calamares_en.qm` with `0` legacy OS strings.
+- **Full 13-Step First-Boot OOBE Wizard (`featheros-welcome` + `featheros-setup`):** Welcome, Language, Country & Region, Keyboard (live test + D-Bus), Network, License, User Account, Password/Quick PIN, Privacy & Security, Date & Time, Updates, Desktop Personalisation, and Launch Summary.
+
+---
+
+## 2.5.0 — Offline Store
+
+**ISO:** `featheros-0.1.28-amd64.iso` (`3.08 GiB`) · **Released:** 2026-12-15 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.5.0)
+
+- Offline-ready FeatherOS Store with `86-store-catalog.sh` pre-seeding Debian DEP-11 AppStream and Flathub catalogs.
+- Clean APT sources and PackageKit refresh against Debian, Kicksecure, Brave, and Flathub.
+- Added Feather AI Assistant, Feather HUD, Files, Calendar, Task Manager, and Windows Mode to Store catalog.
+- Start menu pagination dots and deduplicated launchers.
+
+---
+
+## 2.4.0 — Adaptive Installer
+
+**ISO:** `featheros-0.1.27-amd64.iso` (`3.02 GiB`) · **Released:** 2026-12-14 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.4.0)
+
+- Hardware-adaptive Calamares installer writing `/etc/featheros/hardware-profile.json`, Intel-only `i915.enable_psr=0`, and RAM-scaled `featherd.service` + `feather-kernel-guard` drop-ins.
+- Pinned **Feather AI Assistant (`Meta+A`)** and **Feather HUD (`Meta+Space`)** directly on the dock and Start Menu.
+
+---
+
+## 2.3.0 — Laptop Drivers
+
+**ISO:** `featheros-0.1.27-amd64.iso` (`3.02 GiB`) · **Released:** 2026-12-14 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.3.0)
+
+- Laptop Wi-Fi (`rtw89`, `rtw88`, `iwlwifi`, `mt7921e`/`mt7925e`, `ath10k`/`ath11k`/`ath12k`), Bluetooth, Intel SOF audio, and `i2c-hid-acpi` touchpad drivers.
+- Loadable `i915`, `xe`, `amdgpu`, `radeon`, and `nouveau` modules with `i915.enable_psr=0`.
+- Replaced final 6 hardcoded vector paths in boot splash and QML surfaces with the Feather + Spark mark.
+
+---
+
+## 2.2.0 — Offline AI
+
+**ISO:** `featheros-0.1.27-amd64.iso` (`2.88 GiB`) · **Released:** 2026-12-13 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.2.0)
+
+- Bundled `llama.cpp` (`b13171`), **`Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`**, and **`SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj`** under `/usr/share/feather/models/`.
+- Added `feather-model` CLI manager and `feather-capture` screen inspection.
+
+---
+
+## 2.1.0 — Agentic Kernel
+
+**ISO:** `featheros-0.1.27-amd64.iso` (`2.17 GiB`) · **Released:** 2026-12-12 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.1.0)
+
+- Agentic Kernel config on Linux `7.3.4`: `eBPF`/`BTF`, `Landlock`, `seccomp-bpf`, `cgroups v2`, `sched_ext`, `fanotify`, `io_uring`, and `TPM 2.0`.
+- Added `feather-agent-exec` capability sandbox with SHA-256 hash-chained `agent-ledger.jsonl`.
+- Added `feather-kernel-guard` auto-yield daemon and Boot Doctor diagnostics.
+
+---
+
+## 2.0.0 — Trixie Foundation
+
+**ISO:** `featheros-0.1.27-amd64.iso` (`2.17 GiB`) · **Released:** 2026-12-07 · [GitHub Release](https://github.com/nivas4506/FeatherOS/releases/tag/v2.0.0)
+
+- Rebuilt on **Debian 13 (Trixie) + KDE Plasma 6 + SDDM** under **GPL-3.0**.
+- Custom **`linux-image-7.3.4-featheros`** kernel replacing stock Debian `6.12`.
+- Native Local AI Core (`featheros-ai`), Windows 11 Pro KVM/FreeRDP3 RemoteApp (`featheros-winmode`, `featheros-rdp`), Steam/Proton (`featheros-proton`), Kicksecure + AppArmor (`featheros-protect`), LUKS2 encryption, and Btrfs rollback (`featheros-recovery`).

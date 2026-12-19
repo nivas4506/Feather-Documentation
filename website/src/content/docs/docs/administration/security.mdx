@@ -1,0 +1,24 @@
+---
+title: Security & Agent Sandbox
+description: Kicksecure hardening, AppArmor, LUKS2, feather-agent-exec sandbox, and vulnerability reporting.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Defense-in-Depth Architecture
+
+- **Kicksecure `security-misc` + AppArmor (`featheros-protect`):** Kernel/sysctl hardening and mandatory access control profiles.
+- **LUKS2 + Argon2id Encryption:** Optional full-disk encryption created during Calamares setup with a saved recovery key (`featherosrecovery`).
+- **Agentic Sandbox (`feather-agent-exec`):** Every `/run` or `/agent` command executes with kernel-enforced `PR_SET_NO_NEW_PRIVS`, `seccomp-bpf`, `Landlock`, and `cgroups v2` CPU/RAM/PID limits—recorded in a tamper-evident **SHA-256 hash-chained `agent-ledger.jsonl`** audit trail.
+- **Windows Mode Boundary:** Host isolation relies on KVM/libvirt and AppArmor confining the Windows 11 Pro guest VM.
+
+## Reporting a Vulnerability
+
+<Aside type="caution">
+Do **not** open public GitHub issues for security vulnerabilities. Use GitHub's private **Report a vulnerability** form under the repository's **Security** tab at [nivas4506/FeatherOS](https://github.com/nivas4506/FeatherOS/security).
+</Aside>
+
+Include:
+- Clear description and potential impact
+- Reproduction steps
+- Your FeatherOS version (`Settings → System → About` or `/etc/os-release`) and kernel (`uname -r`)

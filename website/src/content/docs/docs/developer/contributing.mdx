@@ -1,0 +1,25 @@
+---
+title: Contributing & Releases
+description: Contribute to nivas4506/FeatherOS (GPL-3.0) and update this website when cutting a new release.
+---
+
+FeatherOS is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. Contributions, bug reports, hardware compatibility logs, and documentation improvements are welcome at [nivas4506/FeatherOS](https://github.com/nivas4506/FeatherOS).
+
+## Updating This Website on New Releases
+
+When a new GitHub Release is published on `nivas4506/FeatherOS`:
+
+1. Update **`website/src/data/releases.json`** with the new release tag, ISO filename, byte sizes, GitHub asset URLs (`part.aa`, `part.ab`, `.sha256`), per-part SHA-256 digests, and combined ISO SHA-256. Update `latestStable`.
+2. Add the matching release notes section to **`website/src/content/docs/docs/changelog.mdx`**.
+3. Run the verification suite inside `website/`:
+
+```bash
+npm run validate
+npm run check
+npm run build
+npm run verify-links
+```
+
+## License & Attribution
+
+Built upon **Debian GNU/Linux (Trixie)**, **KDE Plasma 6**, **Kicksecure**, **Calamares**, **FreeRDP3**, and the **Linux 7.3.4 Kernel**. See [`branding/CREDITS.md`](https://github.com/nivas4506/FeatherOS/blob/main/branding/CREDITS.md) for font, icon, and artwork attributions.

@@ -1,0 +1,30 @@
+---
+title: Troubleshooting & FAQ
+description: Real fixes for NVMe/VMD storage detection, Intel Iris Xe flicker, Secure Boot, AI loading, and Btrfs rollbacks.
+---
+
+## Boot & Storage
+
+### My internal NVMe SSD doesn't appear in the installer
+Update to **FeatherOS v2.6.0 (`featheros-0.1.29-amd64.iso`)**, which builds `CONFIG_BLK_DEV_NVME`, `CONFIG_NVME_CORE`, `CONFIG_NVME_MULTIPATH`, `CONFIG_VMD` (Intel Volume Management Device), `CONFIG_SATA_AHCI`, `CONFIG_MMC_SDHCI_PCI`, and `CONFIG_USB_UAS` directly into Linux `7.3.4`.
+
+### USB drive won't boot on my PC
+- Disable **Secure Boot** in your UEFI/BIOS menu.
+- Flash the reassembled ISO using **Rufus in DD Image mode** (or `dd` / Balena Etcher).
+- Confirm the combined ISO SHA-256 matches `featheros-0.1.29-amd64.iso.sha256`.
+
+### Intel Iris Xe screen flicker or static lines on Wayland
+FeatherOS `v2.3.0+` automatically sets `i915.enable_psr=0` on Intel GPUs (and builds `i915`/`xe`/`amdgpu`/`nouveau` as loadable modules). Ensure you are booting **v2.3.0 or newer**.
+
+## Local AI & Performance
+
+### Local AI takes a few seconds to respond when booting from USB 2.0
+**v2.6.0** updates `featherd` to poll `GET /health` for HTTP `200` up to 30 seconds (handling `503 Loading model` on slower USB drives) and reuses any warm `llama-server` instance. Check status with `feather-ai status`.
+
+### Why are small 4k random writes slower than ext4?
+FeatherOS uses **Btrfs** with block checksumming to guarantee integrity and enable instant **GRUB snapshot rollbacks**. Windows Mode's virtual disk lives on a `nocow` subvolume (`/@winmode`) and is unaffected.
+
+## Recovery
+
+### How do I roll back a bad update?
+Reboot and choose an earlier **Btrfs snapshot** from the GRUB boot menu. Boot health diagnostics from `feather-kernel-guard` are saved at `/run/feather/boot-doctor.json`.

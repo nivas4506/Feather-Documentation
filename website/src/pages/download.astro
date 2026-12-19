@@ -1,0 +1,83 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import DownloadPicker from '../components/DownloadPicker';
+import releases from '../data/releases.json';
+
+const helpLinks = [
+  {
+    href: '/docs/installation/usb-flashing/',
+    title: 'Reassemble & Flash USB',
+    desc: 'Join part.aa + part.ab, verify SHA-256, and flash with Rufus DD mode.',
+  },
+  {
+    href: '/docs/installation/bare-metal/',
+    title: 'Calamares Install',
+    desc: 'LUKS2 encryption, 10 Btrfs subvolumes, recovery key, and 13-step OOBE.',
+  },
+  {
+    href: '/docs/installation/virtual-machines/',
+    title: 'Run in a VM',
+    desc: 'Boot in QEMU (run_qemu_iso.bat), VirtualBox, or VMware.',
+  },
+  {
+    href: '/docs/troubleshooting/faq/',
+    title: 'Troubleshooting & FAQ',
+    desc: 'NVMe/VMD, Intel Iris Xe PSR flicker, Secure Boot, and rollback tips.',
+  },
+];
+---
+
+<MarketingLayout
+  title="Download FeatherOS v2.6.0 — Official GitHub Releases"
+  description="Download FeatherOS v2.6.0 (featheros-0.1.29-amd64.iso) directly from GitHub Releases with SHA-256 verification and split-ISO reassembly commands."
+>
+  <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e]/60">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+        Download Hub · GitHub Releases
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Get FeatherOS
+      </h1>
+      <p class="mt-4 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-400">
+        Official <code class="font-mono">x86_64</code> hybrid BIOS/UEFI ISO images from{' '}
+        <a
+          href={releases.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-teal-600 dark:text-teal-400 hover:underline font-medium"
+        >
+          nivas4506/FeatherOS
+        </a>
+        . Download all three assets for your chosen release, join the two parts, and verify SHA-256 before flashing.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <DownloadPicker client:load manifest={releases} />
+  </section>
+
+  <section class="border-t border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-[#0b131e]/40">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Need help installing?
+      </h2>
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {helpLinks.map((item) => (
+          <a
+            href={item.href}
+            class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-5 hover:border-teal-500/60 transition-colors"
+          >
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+              {item.title} →
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {item.desc}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

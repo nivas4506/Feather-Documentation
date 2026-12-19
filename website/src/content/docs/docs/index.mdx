@@ -1,0 +1,47 @@
+---
+title: FeatherOS Documentation
+description: Official documentation for FeatherOS — Debian 13 (Trixie), KDE Plasma 6, custom Linux 7.3.4 kernel, offline local AI, and Windows 11 RemoteApp mode.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Welcome to the official **FeatherOS** documentation portal, powered by real architecture, installation, and release data from [nivas4506/FeatherOS](https://github.com/nivas4506/FeatherOS). Press <kbd>Ctrl+K</kbd> anywhere in the docs to search instantly.
+
+<CardGrid>
+  <LinkCard
+    title="Getting Started"
+    description="Learn about the 4-tier stack, hardware requirements (20 GB min disk), and the 13-step OOBE."
+    href="/docs/getting-started/overview/"
+  />
+  <LinkCard
+    title="Installation & Flashing"
+    description="Reassemble split ISO parts, verify SHA-256, flash with Rufus DD mode, and install with Calamares."
+    href="/docs/installation/usb-flashing/"
+  />
+  <LinkCard
+    title="User Guide"
+    description="Explore KDE Plasma 6, Feather AI Assistant (Meta+A), Feather HUD (Meta+Space), and Store."
+    href="/docs/user-guide/desktop-tour/"
+  />
+  <LinkCard
+    title="System Administration"
+    description="APT updates, Btrfs auto-rollback, Kicksecure/AppArmor, agent sandboxing, and Windows Mode."
+    href="/docs/administration/updates/"
+  />
+  <LinkCard
+    title="Developer & Build Guide"
+    description="Build linux-image-7.3.4-featheros and the live ISO with Docker + incremental volumes."
+    href="/docs/developer/architecture/"
+  />
+  <LinkCard
+    title="Troubleshooting & FAQ"
+    description="Solve NVMe/VMD, Intel Iris Xe flicker, Secure Boot, USB 2.0 AI loading, and rollback recovery."
+    href="/docs/troubleshooting/faq/"
+  />
+</CardGrid>
+
+## Quick Links
+
+- Download **v2.6.0 (`featheros-0.1.29-amd64.iso`)** on the [Download Hub](/download/).
+- View real screenshots and November 2026 Phoronix benchmarks on [Explore](/explore/).
+- Review all releases (`v2.6.0` through `v2.0.0`) in the [Changelog](/docs/changelog/).

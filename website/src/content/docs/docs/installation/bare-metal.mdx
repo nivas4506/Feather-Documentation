@@ -1,0 +1,22 @@
+---
+title: Calamares Bare-Metal Install
+description: Complete 8-step installation flow using Calamares 3.3, LUKS2 encryption, and Btrfs subvolumes.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+FeatherOS uses a customized **Calamares 3.3** installer (`packages/featheros-installer`) built around **LUKS2 + Argon2id encryption**, **Btrfs snapshot rollback**, and hardware-adaptive configuration (`finalize-target`).
+
+<Steps>
+  1. **Live Boot & Launch:** Boot `featheros-0.1.29-amd64.iso` from USB (Secure Boot disabled) and open **Install FeatherOS** (`install-featheros`).
+  2. **Licence (`notesqml@licence`):** Review and accept the licence terms before any disk changes occur.
+  3. **Before We Start (`welcomeq` & `localeq`):** Hardware and storage readiness checks (`20 GiB` minimum disk, `23 GiB` free for dual boot).
+  4. **Keyboard (`keyboardq`):** Choose the system keyboard layout.
+  5. **Where to Install (`partition`):** Pick **Erase disk**, **Install alongside**, or **Manual partitioning**. Default GPT layout:
+     - **EFI System Partition (`/boot/efi`):** `512 MiB` FAT32 on UEFI (or `1 MiB` `bios_grub` on BIOS).
+     - **Boot Partition (`/boot`):** `1 GiB` unencrypted `ext4` so `dracut` unlocks the encrypted root with Argon2id.
+     - **Root Partition (`/`):** Remaining space (`20 GiB+`) formatted as **Btrfs** inside **LUKS2** encryption, using a swap file (`/@swap`).
+  6. **Encryption (`notesqml@encryption`):** Set your disk encryption passphrase (or opt out) and save your **recovery key** (`featherosrecovery`).
+  7. **Install Execution (`summaryq` → `exec` → `finishedq`):** Mounts Btrfs subvolumes with `compress=zstd:1`: `/@`, `/@home`, `/@snapshots`, `/@log`, `/@cache`, `/@tmp`, `/@winmode`, `/@libvirt`, `/@reset`, `/@swap` (`nocow` set on `/@winmode` and `/@libvirt`), unpacks squashfs, writes `/etc/featheros/hardware-profile.json`, applies Intel-only `i915.enable_psr=0`, and installs RAM-scaled `featherd.service` drop-ins.
+  8. **First Boot (`featheros-setup`):** Reboot, remove the USB drive, and complete the **13-step OOBE wizard** on first boot.
+</Steps>

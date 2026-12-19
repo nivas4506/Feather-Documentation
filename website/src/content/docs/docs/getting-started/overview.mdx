@@ -1,0 +1,19 @@
+---
+title: Overview
+description: Vision, core capabilities, and design of FeatherOS.
+---
+
+**FeatherOS** is an AI-native desktop Linux distribution licensed under **GPL-3.0**, combining:
+
+- **Debian 13 (Trixie)** hardened base with **Kicksecure `security-misc`** and **AppArmor**
+- **KDE Plasma 6 + SDDM** Wayland desktop customized across **48 native `featheros-*` packages**
+- **Custom Linux `7.3.4` kernel** (`linux-image-7.3.4-featheros`) with Agentic Kernel primitives (`eBPF`/`BTF`, `Landlock`, `seccomp-bpf`, `cgroups v2`, `sched_ext`, `io_uring`, `TPM 2.0`) and built-in **NVMe + Intel VMD + eMMC/SD + USB UAS** drivers
+- **Native C/GTK Local AI Core (`featheros-ai` + `featheros-llama`)** bundling `llama.cpp` (`b13171`), **`Qwen2.5-0.5B-Instruct`** (SLM), and **`SmolVLM-256M-Instruct`** (VLM) for **100% offline** inference
+- **Seamless Windows 11 Pro Mode (`featheros-winmode` + `featheros-rdp`)** streaming Windows applications side-by-side as native desktop windows via KVM + FreeRDP3 RemoteApp
+- **Resilience & Recovery (`featheros-installer` + `featheros-recovery`)** using Calamares 3.3, **LUKS2 + Argon2id** full-disk encryption, and **Btrfs** automatic snapshot rollback
+
+## Next Steps
+
+- Check [System Requirements](/docs/getting-started/requirements/)
+- Understand the [Live ISO & 13-Step OOBE](/docs/getting-started/editions/)
+- Proceed to [Reassemble, Verify & Flash USB](/docs/installation/usb-flashing/)

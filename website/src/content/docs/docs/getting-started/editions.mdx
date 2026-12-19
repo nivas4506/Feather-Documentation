@@ -1,0 +1,32 @@
+---
+title: Live ISO & OOBE Setup
+description: How the FeatherOS hybrid ISO, live session, and 13-step first-boot OOBE wizard work.
+---
+
+FeatherOS ships as a single hybrid BIOS/UEFI **`x86_64` (`amd64`) Live ISO** (`featheros-0.1.29-amd64.iso` for **v2.6.0**, `3.09 GiB` total) containing the full desktop, offline AI models, and the Calamares installer.
+
+## What's Inside the ISO
+
+- **KDE Plasma 6 + SDDM** desktop environment
+- **48 native `featheros-*` packages**
+- **Offline AI bundle** (`llama.cpp b13171`, `Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`, and `SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj` under `/usr/share/feather/models/`)
+- **Offline-ready FeatherOS Store** pre-seeded with Debian DEP-11 AppStream and Flathub metadata
+- **Calamares 3.3 Installer** (`install-featheros`)
+
+## 13-Step First-Boot OOBE Wizard (`v2.6.0`)
+
+User account creation and personalization run cleanly on the **first boot after installation** via `featheros-welcome` + `featheros-setup`:
+
+1. Welcome screen
+2. Language selection
+3. Country & region formats
+4. Keyboard layout (with live typing test + `SetKeyboard` D-Bus integration)
+5. Wi-Fi or Ethernet connection
+6. License agreement
+7. User account creation (full name, computer name, avatar)
+8. Password or Quick PIN (4–8 digits) setup
+9. Privacy & security settings
+10. Date & time configuration (timezone + automatic NTP)
+11. System updates preference
+12. Desktop personalization (taskbar layout, Light/Dark/Automatic theme, accent colour)
+13. Desktop launch summary & handoff

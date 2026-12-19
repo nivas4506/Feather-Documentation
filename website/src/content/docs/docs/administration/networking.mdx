@@ -1,0 +1,30 @@
+---
+title: Networking & Windows Mode
+description: Wi-Fi drivers, VPN support, and running Windows 11 Pro RemoteApp mode.
+---
+
+## Laptop Wi-Fi & Bluetooth
+
+`linux-image-7.3.4-featheros` includes compressed firmware loading (`.zst`/`.xz`) and built-in/module drivers for:
+
+- **Realtek:** `rtw89` (`8852be`, `8852ae`, `8852ce`, `8922ae`), `rtw88`
+- **Intel:** `iwlwifi` / `iwlmvm`
+- **MediaTek:** `mt7921e`, `mt7925e`
+- **Qualcomm Atheros:** `ath10k`, `ath11k`, `ath12k`
+- **Bluetooth:** `btusb` / `btrtl`
+
+Manage connections from the Plasma system tray, **Settings**, or `nmcli`:
+
+```bash
+nmcli device wifi list
+nmcli device wifi connect "MyNetwork" password "passphrase"
+```
+
+## Windows 11 Mode (`featheros-winmode` + `featheros-rdp`)
+
+Windows Mode manages a local **Windows 11 Pro KVM/libvirt** guest stored on `nocow` Btrfs subvolumes (`/@winmode` and `/@libvirt`):
+
+- **Seamless RemoteApp:** Individual Windows applications render side-by-side as native desktop windows via **FreeRDP3**.
+- **USB Passthrough & Shared Folders:** Access host folders and USB peripherals directly inside Windows apps.
+- **Auto-Hibernation:** Automatically hibernates the guest when idle to free host RAM.
+- **Requirement:** `8 GB+` host RAM and hardware virtualization (`VT-x` / `AMD-V`) recommended.

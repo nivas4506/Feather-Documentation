@@ -1,0 +1,254 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import CopyBlock from '../components/CopyBlock';
+import releases from '../data/releases.json';
+
+const stableRelease = releases.channels[0]?.releases[0];
+const sampleArtifact = stableRelease?.artifacts[0];
+
+const highlights = [
+  { value: 'Linux 7.3.4', label: 'Custom Agentic Kernel', sub: 'eBPF, Landlock & NVMe/VMD' },
+  { value: '5.52 s', label: 'Measured Boot Time', sub: 'systemd graphical.target' },
+  { value: '48', label: 'Native Packages', sub: 'featheros-* suite (GPL-3.0)' },
+  { value: '100% Offline', label: 'Local SLM & VLM', sub: 'Qwen2.5-0.5B + SmolVLM-256M' },
+];
+
+const pillars = [
+  {
+    href: '/explore/',
+    tag: 'Explore',
+    title: 'Real screenshots, benchmarks & 48 apps',
+    description:
+      'Watch the QEMU boot demo, compare measured Phoronix benchmarks against Ubuntu, CachyOS, Mint, Zorin, and Windows 11, and browse all 48 packages.',
+    cta: 'Explore FeatherOS',
+    accent: 'text-teal-700 dark:text-teal-300 bg-teal-500/10 border-teal-500/25',
+  },
+  {
+    href: '/download/',
+    tag: 'Download',
+    title: 'Verified v2.6.0 ISO & full archive',
+    description:
+      'Download split ISO parts directly from GitHub Releases, copy one-line reassembly and SHA-256 verify commands, and flash safely with Rufus DD mode.',
+    cta: 'Download v2.6.0',
+    accent: 'text-amber-700 dark:text-amber-300 bg-amber-500/10 border-amber-500/25',
+  },
+  {
+    href: '/docs/',
+    tag: 'Documentation',
+    title: 'Architecture, install & builder guides',
+    description:
+      'Searchable docs covering Calamares LUKS2/Btrfs setup, 13-step OOBE, Feather AI CLI/SDK, Windows 11 RemoteApp mode, and Docker ISO builds.',
+    cta: 'Read the docs',
+    accent: 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/25',
+  },
+];
+---
+
+<MarketingLayout
+  title="FeatherOS — AI-Native Desktop Linux"
+  description="FeatherOS is an AI-native desktop Linux distribution built on Debian 13 (Trixie), KDE Plasma 6, a custom Linux 7.3.4 kernel, offline local AI, and Windows 11 RemoteApp mode."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="fos-hero-grid absolute inset-0 opacity-70 pointer-events-none" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-teal-400/20 via-emerald-400/15 to-amber-300/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <a
+            href="/download/"
+            class="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-teal-500/20 transition-colors"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+            FeatherOS v{releases.latestStable} ({stableRelease?.isoBuild ?? '0.1.29'}) · {stableRelease?.codename}
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+            AI-Native{' '}
+            <span class="bg-gradient-to-r from-emerald-500 via-teal-400 to-teal-300 bg-clip-text text-transparent">
+              Desktop Linux.
+            </span>
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            Built on <strong>Debian 13 (Trixie)</strong> and <strong>KDE Plasma 6</strong> with a custom <strong>Linux 7.3.4</strong> agentic kernel, bundled offline local AI, seamless <strong>Windows 11 RemoteApp</strong> mode, Kicksecure hardening, and Btrfs auto-rollback.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/download/"
+              class="inline-flex items-center justify-center rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500"
+            >
+              Download v{releases.latestStable}
+            </a>
+            <a
+              href="/explore/"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b131e] px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-teal-400/60 transition-colors"
+            >
+              Explore &amp; Benchmarks
+            </a>
+            <a
+              href="/docs/"
+              class="inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+            >
+              Read Docs →
+            </a>
+          </div>
+        </div>
+
+        <!-- Real QEMU Live Boot Demo -->
+        <div class="lg:col-span-6">
+          <figure class="overflow-hidden rounded-2xl border border-teal-500/30 bg-[#060a10] p-2 shadow-2xl">
+            <div class="flex items-center justify-between px-3 py-2 text-[11px] font-mono text-slate-400">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+              </div>
+              <span>FeatherOS Live Boot · QEMU</span>
+              <a href="/explore/#tour" class="text-teal-400 hover:underline">Tour →</a>
+            </div>
+            <img
+              src="/screenshots/featheros-demo.gif"
+              alt="FeatherOS live boot to KDE Plasma 6 desktop walkthrough"
+              class="w-full h-auto rounded-xl block"
+              width="800"
+              height="450"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Strip -->
+  <section aria-label="Key project stats" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e]/70">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {highlights.map((item) => (
+          <div class="text-center sm:text-left">
+            <p class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              {item.value}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-teal-700 dark:text-teal-300">{item.label}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">{item.sub}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Everything you need in one place
+      </h2>
+      <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
+        Explore real screenshots and Phoronix benchmarks, download verified GitHub Release artifacts, and read complete technical documentation.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {pillars.map((pillar) => (
+        <a
+          href={pillar.href}
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-6 sm:p-7 shadow-xs transition-all hover:border-teal-500/60 hover:-translate-y-0.5"
+        >
+          <div>
+            <span class={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${pillar.accent}`}>
+              {pillar.tag}
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+              {pillar.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {pillar.description}
+            </p>
+          </div>
+          <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 dark:text-teal-400">
+            {pillar.cta}
+            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Quick-Start Strip -->
+  <section class="border-y border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-[#0b131e]/40">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Boot FeatherOS in three steps
+          </h2>
+          <ol class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-3">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">1</span>
+              <span><strong>Download</strong> <code class="font-mono">part.aa</code>, <code class="font-mono">part.ab</code>, and <code class="font-mono">.sha256</code> from GitHub Releases.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">2</span>
+              <span><strong>Reassemble &amp; verify</strong> the ISO with <code class="font-mono">cat</code> / <code class="font-mono">copy /b</code> and SHA-256.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">3</span>
+              <span><strong>Flash via Rufus (DD mode)</strong>, disable Secure Boot, and run the 13-step OOBE after installing.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          {sampleArtifact && (
+            <CopyBlock
+              client:visible
+              label={`Reassemble & Verify v${releases.latestStable} (Linux / macOS)`}
+              code={`cat ${sampleArtifact.filename}.part.* > ${sampleArtifact.filename}\nsha256sum -c ${sampleArtifact.filename}.sha256`}
+              wrap
+            />
+          )}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
+            <span>Windows CMD &amp; PowerShell commands are on the Download page.</span>
+            <a href="/docs/installation/usb-flashing/" class="font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+              Full flashing guide →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="rounded-3xl border border-teal-500/30 bg-gradient-to-br from-[#060a10] via-[#0b131e] to-[#0f242c] px-6 py-12 sm:px-12 text-center shadow-lg">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        Ready to run AI-native Linux locally?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-300">
+        Grab FeatherOS v{releases.latestStable} with bundled offline models, NVMe/VMD drivers, and a complete 13-step first-boot wizard.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a
+          href="/download/"
+          class="rounded-xl bg-teal-400 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-teal-300 transition-colors"
+        >
+          Go to Downloads
+        </a>
+        <a
+          href="https://github.com/nivas4506/FeatherOS"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-slate-600 px-6 py-3 text-sm font-semibold text-white hover:border-teal-400 transition-colors"
+        >
+          Star on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

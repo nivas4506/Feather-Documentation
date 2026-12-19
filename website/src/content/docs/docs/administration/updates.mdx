@@ -1,0 +1,23 @@
+---
+title: Updates & Btrfs Rollback
+description: Keeping FeatherOS up to date and recovering automatically with Btrfs snapshots and Boot Doctor.
+---
+
+## System Updates
+
+FeatherOS uses standard Debian/APT + PackageKit updates wired to **Debian 13 (Trixie)**, **Kicksecure**, **Brave**, and **Flathub** (unhosted custom APT repos are disabled by default since `v2.5.0`).
+
+```bash
+sudo apt update && sudo apt full-upgrade
+```
+
+## Btrfs Snapshot Auto-Rollback (`featheros-recovery`)
+
+The Calamares installer creates dedicated Btrfs subvolumes (`/@`, `/@home`, `/@snapshots`, `/@log`, `/@cache`, `/@tmp`, `/@winmode`, `/@libvirt`, `/@reset`, `/@swap`) with `compress=zstd:1`.
+
+- If a system upgrade fails to boot cleanly, select a previous snapshot from the **GRUB boot menu** to roll back without losing `/@home` user data.
+- `featheros-backup` complements snapshots with scheduled user-space backups.
+
+## Boot Doctor & Auto-Yield (`feather-kernel-guard`)
+
+`feather-kernel-guard.service` monitors `/proc/pressure/*` (PSI), thermals, battery draw, and active Steam/Proton or `featheros-winmode` sessions. It dynamically throttles `featherd.service` CPU quota so interactive workloads stay responsive and writes boot health diagnostics to `/run/feather/boot-doctor.json`.

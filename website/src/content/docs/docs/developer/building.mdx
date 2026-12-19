@@ -1,0 +1,45 @@
+---
+title: Building ISO & Kernel from Source
+description: Build linux-image-7.3.4-featheros and the FeatherOS live ISO with Docker and incremental caches.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Prerequisites
+
+- **Host OS:** Windows 10/11 (Docker Desktop + WSL 2) or Linux (`x86_64`, Docker Engine)
+- **Resources:** `16 GB+` RAM and `~35 GB` free disk space recommended
+- **Optional:** WSL 2 Ubuntu (only to rebuild the custom `7.3.4` kernel `.deb`) and QEMU (`tools/run_qemu_iso.bat`)
+
+## Build Pipeline
+
+<Steps>
+  1. **Clone the repository**
+     ```bash
+     git clone https://github.com/nivas4506/FeatherOS.git
+     cd FeatherOS
+     ```
+  2. **Build custom Linux `7.3.4` kernel `.deb` *(optional if already in `kernel/debs/`)***
+     ```bash
+     bash kernel/build-kernel-deb.sh
+     ```
+     Outputs `kernel/debs/linux-image-7.3.4-featheros_7.3.4-featheros1_amd64.deb`.
+  3. **Build the live ISO (incremental caches enabled)**
+     - **Windows (PowerShell):**
+       ```powershell
+       .\build-iso.ps1 --incremental
+       ```
+     - **Linux / WSL:**
+       ```bash
+       ./build-iso.sh --incremental
+       ```
+     Outputs `out/featheros-0.1.29-amd64.iso` and `out/featheros-0.1.29-amd64.iso.sha256`.
+  4. **Boot-test in QEMU**
+     ```powershell
+     .\tools\run_qemu_iso.bat
+     ```
+</Steps>
+
+## Persistent Docker Volumes
+
+`build-iso.ps1` / `build-iso.sh` mount four named volumes (`featheros-work`, `featheros-cache`, `featheros-rebuilds`, `featheros-ccache`) so incremental builds reuse unchanged `.deb` packages, compiler caches, and patched upstream Debian rebuilds (`Calamares`, `FreeRDP3`, `KIO`, `Kvantum`, `LibreOffice`, `Plasma Workspace`, `security-misc`).

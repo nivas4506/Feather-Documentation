@@ -1,0 +1,59 @@
+---
+const rows = [
+  {
+    component: 'Architecture / CPU',
+    minimum: '64-bit x86_64 (amd64) dual-core',
+    recommended: '64-bit quad-core with KVM virtualization (for Windows Mode)',
+  },
+  {
+    component: 'Memory (RAM)',
+    minimum: '2 GB RAM (Live / basic desktop)',
+    recommended: '4 GB+ (8 GB+ recommended for Windows Mode & larger AI models)',
+  },
+  {
+    component: 'Storage',
+    minimum: '20 GB free (23 GB free for Windows dual boot)',
+    recommended: '25 GB+ NVMe / SSD (Intel VMD & eMMC/SD supported)',
+  },
+  {
+    component: 'Firmware & Boot',
+    minimum: 'UEFI or Legacy BIOS (disable Secure Boot for USB boot)',
+    recommended: '64-bit UEFI (512 MiB EFI + 1 GiB /boot + Btrfs LUKS2 root)',
+  },
+  {
+    component: 'Graphics & Wi-Fi',
+    minimum: 'simpledrm / framebuffer display',
+    recommended: 'Intel Iris Xe / AMD / NVIDIA (loadable modules) + rtw89 / iwlwifi / mt7921e / ath11k–12k',
+  },
+  {
+    component: 'USB Flash Media',
+    minimum: '4 GB USB flash drive',
+    recommended: '8 GB+ USB 3.0 drive flashed via Rufus (DD mode), Balena Etcher, or Ventoy',
+  },
+];
+---
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] shadow-xs">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <tr>
+          <th class="px-5 py-3.5 font-semibold">Component</th>
+          <th class="px-5 py-3.5 font-semibold">Minimum</th>
+          <th class="px-5 py-3.5 font-semibold">Recommended</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        {rows.map((row) => (
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+              {row.component}
+            </td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">{row.minimum}</td>
+            <td class="px-5 py-3.5 text-slate-900 dark:text-teal-200 font-medium">{row.recommended}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

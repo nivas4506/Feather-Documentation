@@ -1,0 +1,166 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import FeatureTour from '../components/FeatureTour';
+import AppsGallery from '../components/AppsGallery';
+import BenchmarkChart from '../components/BenchmarkChart.astro';
+import SpecMatrix from '../components/SpecMatrix.astro';
+import appsData from '../data/apps.json';
+
+const tiers = [
+  {
+    tier: 'Tier 1',
+    title: 'Custom Linux 7.3.4 Kernel',
+    description:
+      'Built as linux-image-7.3.4-featheros with eBPF/BTF, Landlock, sched_ext, io_uring, TPM 2.0, NVMe/VMD, KVM, AppArmor, Btrfs, and zRAM.',
+  },
+  {
+    tier: 'Tier 2',
+    title: 'Hardened Debian 13 Base',
+    description:
+      'mmdebstrap Trixie rootfs hardened with Kicksecure security-misc, AppArmor profiles, LUKS2 + Argon2id encryption, and Btrfs snapshot rollback.',
+  },
+  {
+    tier: 'Tier 3',
+    title: 'Native C Local AI Core',
+    description:
+      'featherd (/run/feather/ai.sock), bundled llama.cpp with Qwen2.5-0.5B + SmolVLM-256M, feather-rag, feather-agent-exec sandbox, and <feather/ai.h> SDK.',
+  },
+  {
+    tier: 'Tier 4',
+    title: 'Plasma 6 & Windows Mode',
+    description:
+      '48 featheros-* packages spanning KDE Plasma 6 shell, offline Store, Calamares installer, Steam/Proton, and Windows 11 Pro FreeRDP3 RemoteApp.',
+  },
+];
+---
+
+<MarketingLayout
+  title="Explore FeatherOS — Screenshots, Benchmarks & 48-Package Suite"
+  description="Inspect real FeatherOS desktop screenshots, measured Phoronix benchmarks vs Ubuntu, CachyOS, Mint, Zorin, and Windows 11, and all 48 native packages."
+>
+  <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e]/60">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+        Explore FeatherOS
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Built for speed, privacy, and local AI.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-400">
+        Tour real QEMU captures of FeatherOS, review November 2026 Phoronix benchmarks against five other operating systems, and explore the full 48-package suite.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium">
+        <a href="#tour" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Screenshots &amp; Demo</a>
+        <a href="#benchmarks" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Benchmarks</a>
+        <a href="#apps" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Apps &amp; 48 Packages</a>
+        <a href="#requirements" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Requirements</a>
+        <a href="#architecture" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">4-Tier Stack</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Screenshots & Walkthrough -->
+  <section id="tour" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Screenshots &amp; Walkthrough
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Real captures from <code class="font-mono">docs/screenshots/</code> alongside Local AI Core and Windows 11 RemoteApp architecture views.
+      </p>
+    </div>
+    <FeatureTour client:load />
+  </section>
+
+  <!-- Measured Multi-OS Benchmarks -->
+  <section id="benchmarks" class="border-y border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-[#0b131e]/40 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Measured Multi-OS Benchmarks
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Real Phoronix Test Suite &amp; boot timings comparing FeatherOS against Ubuntu 26.04.1, CachyOS, Linux Mint 22.3, Zorin OS 18.1, and Windows 11 Pro 26H2.
+        </p>
+      </div>
+      <BenchmarkChart />
+    </div>
+  </section>
+
+  <!-- Apps & 48 Packages -->
+  <section id="apps" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Built-in Apps &amp; Native Package Suite
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        From offline AI chat and voice STT to Steam/Proton and Windows 11 RemoteApp—every capability ships in native Debian packages.
+      </p>
+    </div>
+    <AppsGallery
+      client:visible
+      apps={appsData.apps}
+      packageGroups={appsData.packageGroups}
+      packageCount={appsData.packageCount}
+    />
+  </section>
+
+  <!-- Hardware Requirements -->
+  <section id="requirements" class="border-y border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-[#0b131e]/40 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Hardware Requirements
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Updated in v2.6.0 with a lowered 20 GB minimum disk requirement and built-in NVMe / Intel VMD / eMMC drivers.
+        </p>
+      </div>
+      <SpecMatrix />
+    </div>
+  </section>
+
+  <!-- 4-Tier Architecture -->
+  <section id="architecture" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Four-Tier System Stack
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Cleanly layered from the custom Linux 7.3.4 kernel up to KDE Plasma 6 and Windows Mode.
+        </p>
+      </div>
+      <a href="/docs/developer/architecture/" class="text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+        Full architecture spec →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {tiers.map((item) => (
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-6 shadow-xs">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+            {item.tier}
+          </span>
+          <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            {item.description}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-teal-500/30 bg-teal-500/5 dark:bg-teal-400/8 p-6">
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Ready to try FeatherOS v2.6.0?</h3>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Download the verified ISO parts directly from GitHub Releases.</p>
+      </div>
+      <a
+        href="/download/"
+        class="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
+      >
+        Download FeatherOS →
+      </a>
+    </div>
+  </section>
+</MarketingLayout>
