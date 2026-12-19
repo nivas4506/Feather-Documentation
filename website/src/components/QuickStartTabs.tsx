@@ -12,28 +12,46 @@ interface QuickStartTabsProps {
 
 type OSId = 'unix' | 'cmd' | 'powershell';
 
+const OS_TABS: readonly { id: OSId; label: string }[] = [
+  { id: 'unix', label: 'Linux / macOS' },
+  { id: 'cmd', label: 'Windows (CMD)' },
+  { id: 'powershell', label: 'PowerShell' },
+];
+
+const OS_LABELS: Record<OSId, string> = {
+  unix: 'Linux / macOS',
+  cmd: 'Windows CMD',
+  powershell: 'Windows PowerShell',
+};
+
+function getQuickStartCommand(
+  os: OSId,
+  filename: string,
+  sha256: string,
+  partA: string,
+  partB: string,
+): string {
+  switch (os) {
+    case 'cmd':
+      return `copy /b ${partA} + ${partB} ${filename}\ncertutil -hashfile ${filename} SHA256`;
+    case 'powershell':
+      return `cmd /c "copy /b ${partA} + ${partB} ${filename}"\n(Get-FileHash .\\${filename} -Algorithm SHA256).Hash.ToLower() -eq "${sha256}"`;
+    case 'unix':
+      return `cat ${filename}.part.* > ${filename}\nsha256sum -c ${filename}.sha256`;
+  }
+}
+
 export default function QuickStartTabs({
   filename,
   sha256,
   partA,
   partB,
   version,
-}: QuickStartTabsProps) {
+}: Readonly<QuickStartTabsProps>) {
   const [os, setOs] = useState<OSId>('unix');
 
-  const command =
-    os === 'unix'
-      ? `cat ${filename}.part.* > ${filename}\nsha256sum -c ${filename}.sha256`
-      : os === 'cmd'
-        ? `copy /b ${partA} + ${partB} ${filename}\ncertutil -hashfile ${filename} SHA256`
-        : `cmd /c "copy /b ${partA} + ${partB} ${filename}"\n(Get-FileHash .\\${filename} -Algorithm SHA256).Hash.ToLower() -eq "${sha256}"`;
-
-  const label =
-    os === 'unix'
-      ? `Linux / macOS · v${version}`
-      : os === 'cmd'
-        ? `Windows CMD · v${version}`
-        : `Windows PowerShell · v${version}`;
+  const command = getQuickStartCommand(os, filename, sha256, partA, partB);
+  const label = `${OS_LABELS[os]} · v${version}`;
 
   return (
     <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-5 sm:p-6 shadow-xs space-y-4">
@@ -43,20 +61,16 @@ export default function QuickStartTabs({
           role="tablist"
           aria-label="Select host operating system"
         >
-          {(
-            [
-              { id: 'unix', label: 'Linux / macOS' },
-              { id: 'cmd', label: 'Windows (CMD)' },
-              { id: 'powershell', label: 'PowerShell' },
-            ] as const
-          ).map((item) => {
+          {OS_TABS.map((item) => {
             const active = os === item.id;
             return (
               <button
                 key={item.id}
+                id={`quickstart-tab-${item.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="quickstart-panel"
                 onClick={() => setOs(item.id)}
                 class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 ${
                   active
@@ -76,7 +90,13 @@ export default function QuickStartTabs({
         </span>
       </div>
 
-      <CopyBlock label={label} code={command} wrap />
+      <div
+        id="quickstart-panel"
+        role="tabpanel"
+        aria-labelledby={`quickstart-tab-${os}`}
+      >
+        <CopyBlock label={label} code={command} wrap />
+      </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>

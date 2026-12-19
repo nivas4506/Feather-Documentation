@@ -13,28 +13,17 @@ export default function CopyBlock({
   label,
   wrap = false,
   compact = false,
-}: CopyBlockProps) {
+}: Readonly<CopyBlockProps>) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
+    if (!navigator.clipboard?.writeText) return;
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      globalThis.setTimeout(() => setCopied(false), 1800);
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = code;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      } finally {
-        document.body.removeChild(textarea);
-      }
+      setCopied(false);
     }
   }
 
@@ -48,8 +37,8 @@ export default function CopyBlock({
           <button
             type="button"
             onClick={handleCopy}
-            class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-sky-500/60 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-            aria-label={label ? `Copy ${label}` : 'Copy to clipboard'}
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-teal-500/60 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+            aria-label={`Copy ${label}`}
           >
             {copied ? (
               <>
@@ -67,7 +56,7 @@ export default function CopyBlock({
       )}
       <div class={`flex items-start justify-between gap-3 ${compact ? 'px-3 py-2.5' : 'px-4 py-3.5'}`}>
         <code
-          class={`font-mono text-xs sm:text-[13px] leading-relaxed text-sky-100 select-all ${
+          class={`font-mono text-xs sm:text-[13px] leading-relaxed text-teal-100 select-all ${
             wrap ? 'break-all whitespace-pre-wrap' : 'overflow-x-auto whitespace-pre'
           }`}
         >
@@ -77,7 +66,7 @@ export default function CopyBlock({
           <button
             type="button"
             onClick={handleCopy}
-            class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/60 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+            class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-teal-500/60 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
             aria-label="Copy to clipboard"
           >
             {copied ? (

@@ -38,23 +38,23 @@ const tiers = [
   title="Explore FeatherOS — Screenshots, Benchmarks & 48-Package Suite"
   description="Inspect real FeatherOS desktop screenshots, measured Phoronix benchmarks vs Ubuntu, CachyOS, Mint, Zorin, and Windows 11, and all 48 native packages."
 >
-  <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e]/60">
+  <section class="border-b border-violet-200/70 dark:border-white/10 bg-white dark:bg-[#1a073a]/60">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+      <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
         Explore FeatherOS
       </p>
-      <h1 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]">
         Built for speed, privacy, and local AI.
       </h1>
-      <p class="mt-4 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-400">
+      <p class="mt-4 max-w-2xl text-base sm:text-lg text-[#524769] dark:text-[#bdb8c5]">
         Tour real QEMU captures of FeatherOS, review November 2026 Phoronix benchmarks against five other operating systems, and explore the full 48-package suite.
       </p>
       <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium">
-        <a href="#tour" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Screenshots &amp; Demo</a>
-        <a href="#benchmarks" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Benchmarks</a>
-        <a href="#apps" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Apps &amp; 48 Packages</a>
-        <a href="#requirements" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">Requirements</a>
-        <a href="#architecture" class="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-slate-700 dark:text-slate-300 hover:border-teal-400">4-Tier Stack</a>
+        <a href="#tour" class="rounded-full border border-violet-200 dark:border-white/15 px-3 py-1.5 text-[#524769] dark:text-[#e4dcf2] hover:border-violet-400">Screenshots &amp; Demo</a>
+        <a href="#benchmarks" class="rounded-full border border-violet-200 dark:border-white/15 px-3 py-1.5 text-[#524769] dark:text-[#e4dcf2] hover:border-violet-400">Benchmarks</a>
+        <a href="#apps" class="rounded-full border border-violet-200 dark:border-white/15 px-3 py-1.5 text-[#524769] dark:text-[#e4dcf2] hover:border-violet-400">Apps &amp; 48 Packages</a>
+        <a href="#requirements" class="rounded-full border border-violet-200 dark:border-white/15 px-3 py-1.5 text-[#524769] dark:text-[#e4dcf2] hover:border-violet-400">Requirements</a>
+        <a href="#architecture" class="rounded-full border border-violet-200 dark:border-white/15 px-3 py-1.5 text-[#524769] dark:text-[#e4dcf2] hover:border-violet-400">4-Tier Stack</a>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@ const tiers = [
   </section>
 
   <!-- Measured Multi-OS Benchmarks -->
-  <section id="benchmarks" class="border-y border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-[#0b131e]/40 scroll-mt-20">
+  <section id="benchmarks" class="border-y border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#1a073a]/40 scroll-mt-20">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div class="mb-8 max-w-2xl">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -106,7 +106,7 @@ const tiers = [
   </section>
 
   <!-- Hardware Requirements -->
-  <section id="requirements" class="border-y border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-[#0b131e]/40 scroll-mt-20">
+  <section id="requirements" class="border-y border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#1a073a]/40 scroll-mt-20">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div class="mb-8 max-w-2xl">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -131,33 +131,33 @@ const tiers = [
           Cleanly layered from the custom Linux 7.3.4 kernel up to KDE Plasma 6 and Windows Mode.
         </p>
       </div>
-      <a href="/docs/developer/architecture/" class="text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+      <a href="/docs/developer/architecture/" class="text-sm font-semibold text-violet-700 dark:text-violet-300 hover:underline">
         Full architecture spec →
       </a>
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {tiers.map((item) => (
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b131e] p-6 shadow-xs">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+        <article class="rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 shadow-xs">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
             {item.tier}
           </span>
-          <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <h3 class="mt-2 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
             {item.description}
           </p>
         </article>
       ))}
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-teal-500/30 bg-teal-500/5 dark:bg-teal-400/8 p-6">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-6">
       <div>
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Ready to try FeatherOS v2.6.0?</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Download the verified ISO parts directly from GitHub Releases.</p>
+        <h3 class="font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">Ready to try FeatherOS v2.6.0?</h3>
+        <p class="mt-1 text-sm text-[#524769] dark:text-[#bdb8c5]">Download the verified ISO parts directly from GitHub Releases.</p>
       </div>
       <a
         href="/download/"
-        class="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
+        class="rounded-full bg-violet-600 px-6 py-2.5 font-display text-sm font-medium text-white hover:bg-violet-700 transition-colors"
       >
         Download FeatherOS →
       </a>

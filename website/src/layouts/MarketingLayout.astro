@@ -7,12 +7,14 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  transparentHeader?: boolean;
 }
 
 const {
   title,
   description = 'FeatherOS is a featherweight, fast, and clean operating system designed for instant responsiveness and clarity.',
   image = '/og-image.svg',
+  transparentHeader = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://featheros.org');
@@ -27,6 +29,13 @@ const ogImageUrl = new URL(image, Astro.site ?? 'https://featheros.org');
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -60,11 +69,11 @@ const ogImageUrl = new URL(image, Astro.site ?? 'https://featheros.org');
   <body class="fos-body min-h-screen flex flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
       Skip to content
     </a>
-    <Header />
+    <Header transparent={transparentHeader} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>

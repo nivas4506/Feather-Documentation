@@ -1,0 +1,56 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import FeatherHero3D from '../components/FeatherHero3D';
+---
+
+<MarketingLayout
+  title="FeatherOS 3D Studio — Interactive WebGL Architecture"
+  description="Explore FeatherOS's four-tier architecture in real-time interactive 3D powered by Three.js WebGL — Linux 7.3.4 kernel, Debian 13, offline local AI, and KDE Plasma 6."
+  transparentHeader={true}
+>
+  <section class="relative overflow-hidden border-b border-white/10 bg-[#13002f]">
+    <img
+      src="/assets/gradient-wave-mid.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute -bottom-24 left-1/2 w-[125%] max-w-none -translate-x-1/2 opacity-60 mix-blend-lighten"
+    />
+    <img
+      src="/assets/gradient-wave-glow.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute -bottom-16 left-1/2 w-[110%] max-w-none -translate-x-1/2 opacity-50 mix-blend-plus-lighter"
+    />
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="font-display text-xs font-medium uppercase tracking-wider text-violet-200">
+          Interactive 3D Studio · Three.js WebGL
+        </p>
+        <h1 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#faeeff]">
+          FeatherOS in 3D
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-[#bdb8c5]">
+          Move your cursor to orbit the sculpted Feather + Spark core, switch lighting presets, or click any architecture tier below to fly the camera through the stack.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a
+          href="/download/"
+          class="rounded-full border border-white/80 bg-[#1a073a]/65 px-5 py-2.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-[#1a073a] transition-colors"
+        >
+          Download v2.6.0
+        </a>
+        <a
+          href="/docs/developer/architecture/"
+          class="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-white/20 transition-colors"
+        >
+          Read Architecture Spec
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <FeatherHero3D client:load mode="studio" />
+  </section>
+</MarketingLayout>

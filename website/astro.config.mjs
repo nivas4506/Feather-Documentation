@@ -20,6 +20,27 @@ export default defineConfig({
         dark: './src/assets/feather-logo.svg',
       },
       favicon: '/favicon.svg',
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.gstatic.com',
+            crossorigin: '',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap',
+          },
+        },
+      ],
       customCss: ['./src/styles/global.css', './src/styles/starlight.css'],
       components: {
         Header: './src/components/starlight/Header.astro',
