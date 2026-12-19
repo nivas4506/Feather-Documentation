@@ -3,6 +3,7 @@ import * as THREE from 'three';
 
 type ViewId = 'hero' | 'kernel' | 'base' | 'ai' | 'desktop';
 type LightPresetId = 'gradient' | 'obsidian' | 'aurora' | 'amber';
+type StageDisplay = 'render' | 'webgl';
 
 interface ViewConfig {
   id: ViewId;
@@ -13,6 +14,8 @@ interface ViewConfig {
   title: string;
   summary: string;
   chips: readonly string[];
+  image?: string;
+  imageAlt?: string;
 }
 
 interface LightConfig {
@@ -52,6 +55,8 @@ const VIEWS: Record<ViewId, ViewConfig> = {
     summary:
       'Built natively as linux-image-7.3.4-featheros with built-in NVMe/Intel VMD storage drivers, eBPF/BTF, Landlock, sched_ext, io_uring, TPM 2.0, KVM, and zRAM.',
     chips: ['NVMe + VMD', 'eBPF + BTF', 'Landlock', '5.52 s Boot'],
+    image: '/assets/tiers/tier-1-kernel.png',
+    imageAlt: '3D render of custom Linux 7.3.4 silicon processor core and cryptographic shield ring',
   },
   base: {
     id: 'base',
@@ -63,6 +68,8 @@ const VIEWS: Record<ViewId, ViewConfig> = {
     summary:
       'mmdebstrap Trixie foundation fortified with Kicksecure security-misc, AppArmor profiles, LUKS2 + Argon2id encryption, and 10 Btrfs subvolumes for instant GRUB rollback.',
     chips: ['Debian 13', 'Kicksecure', 'LUKS2', 'Btrfs Snapshots'],
+    image: '/assets/tiers/tier-2-base.png',
+    imageAlt: '3D render of amethyst crystal vault layers and Btrfs snapshot discs orbiting a lock core',
   },
   ai: {
     id: 'ai',
@@ -74,6 +81,8 @@ const VIEWS: Record<ViewId, ViewConfig> = {
     summary:
       'featherd (/run/feather/ai.sock) bundles llama.cpp b13171 with Qwen2.5-0.5B-Instruct and SmolVLM-256M-Instruct under Landlock + seccomp-bpf + SHA-256 ledger sandboxing.',
     chips: ['Qwen2.5-0.5B', 'SmolVLM-256M', 'Meta+Space HUD', 'agent-ledger'],
+    image: '/assets/tiers/tier-3-ai.png',
+    imageAlt: '3D render of crystalline neural octahedron core suspended inside synaptic glass rings',
   },
   desktop: {
     id: 'desktop',
@@ -85,6 +94,8 @@ const VIEWS: Record<ViewId, ViewConfig> = {
     summary:
       '48 native featheros-* packages unifying Wayland Plasma 6, offline-ready Store, Steam/Proton gaming, 13-step OOBE, and KVM + FreeRDP3 Windows 11 RemoteApp windows.',
     chips: ['Plasma 6', 'Win11 Mode', 'Steam/Proton', '13-Step OOBE'],
+    image: '/assets/tiers/tier-4-desktop.png',
+    imageAlt: '3D render of floating frosted-glass desktop workspace windows above a glowing dock',
   },
 };
 
@@ -193,7 +204,15 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
 
   const [viewId, setViewId] = useState<ViewId>('hero');
   const [lightId, setLightId] = useState<LightPresetId>('gradient');
+  const [stageDisplay, setStageDisplay] = useState<StageDisplay>('webgl');
   const [webglError, setWebglError] = useState(false);
+
+  const selectView = (id: ViewId) => {
+    setViewId(id);
+    if (mode === 'studio') {
+      setStageDisplay(id === 'hero' ? 'webgl' : 'render');
+    }
+  };
 
   viewRef.current = viewId;
   lightRef.current = lightId;
@@ -484,6 +503,8 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
   }, [mode]);
 
   const activeView = VIEWS[viewId];
+  const hasTierImage = Boolean(activeView.image);
+  const showTierRender = mode === 'studio' && stageDisplay === 'render' && hasTierImage;
   const containerHeight = mode === 'studio' ? 'h-[72vh] min-h-[540px]' : 'h-[360px] sm:h-[440px]';
 
   if (webglError) {
@@ -507,17 +528,67 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
       <div class={`relative overflow-hidden rounded-2xl border border-violet-400/30 bg-[#13002f] shadow-[0_24px_80px_-24px_rgba(116,83,250,0.45)] ${containerHeight}`}>
         <div ref={mountRef} class="h-full w-full cursor-grab active:cursor-grabbing" aria-label="Interactive 3D FeatherOS architecture visualization" />
 
-        {/* Subtle Top-Left Live Badge */}
-        <div class="pointer-events-none absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full border border-violet-300/30 bg-[#13002f]/80 px-3 py-1 backdrop-blur-md">
-          <span class="h-2 w-2 rounded-full bg-violet-300 animate-pulse" aria-hidden="true" />
-          <span class="font-mono text-[11px] font-medium text-[#faeeff]">
-            Interactive WebGL 3D · Move cursor to orbit
-          </span>
-        </div>
+        {/* High-res 3D Tier Render Overlay (keeps WebGL mounted underneath) */}
+        {mode === 'studio' && activeView.image && (
+          <div
+            class={`absolute inset-0 z-10 bg-[#13002f] transition-opacity duration-500 ${
+              showTierRender ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+            aria-hidden={!showTierRender}
+          >
+            <img
+              src={activeView.image}
+              alt={activeView.imageAlt ?? activeView.title}
+              class="h-full w-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#13002f]/90 via-[#13002f]/20 to-[#13002f]/40" />
+          </div>
+        )}
+
+        {/* Top-Left Live Badge or Render/WebGL Switcher */}
+        {mode === 'studio' && hasTierImage ? (
+          <div
+            class="absolute top-3.5 left-3.5 z-20 flex items-center gap-1 rounded-full border border-violet-300/30 bg-[#13002f]/85 p-1 backdrop-blur-md"
+            role="group"
+            aria-label="Stage display mode"
+          >
+            <button
+              type="button"
+              onClick={() => setStageDisplay('render')}
+              aria-pressed={stageDisplay === 'render'}
+              class={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                stageDisplay === 'render'
+                  ? 'bg-violet-400 text-[#13002f]'
+                  : 'text-[#bdb8c5] hover:text-white'
+              }`}
+            >
+              3D Tier Render
+            </button>
+            <button
+              type="button"
+              onClick={() => setStageDisplay('webgl')}
+              aria-pressed={stageDisplay === 'webgl'}
+              class={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                stageDisplay === 'webgl'
+                  ? 'bg-violet-400 text-[#13002f]'
+                  : 'text-[#bdb8c5] hover:text-white'
+              }`}
+            >
+              Interactive WebGL
+            </button>
+          </div>
+        ) : (
+          <div class="pointer-events-none absolute top-3.5 left-3.5 z-20 flex items-center gap-2 rounded-full border border-violet-300/30 bg-[#13002f]/80 px-3 py-1 backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-violet-300 animate-pulse" aria-hidden="true" />
+            <span class="font-mono text-[11px] font-medium text-[#faeeff]">
+              Interactive WebGL 3D · Move cursor to orbit
+            </span>
+          </div>
+        )}
 
         {/* Lighting Preset Switcher (Top-Right) */}
         <div
-          class="absolute top-3.5 right-3.5 flex items-center gap-1 rounded-full border border-white/15 bg-[#13002f]/80 p-1 backdrop-blur-md"
+          class="absolute top-3.5 right-3.5 z-20 flex items-center gap-1 rounded-full border border-white/15 bg-[#13002f]/80 p-1 backdrop-blur-md"
           role="group"
           aria-label="3D lighting presets"
         >
@@ -544,7 +615,7 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
 
         {/* Compact Vantage Controls (Bottom) */}
         {mode === 'hero' ? (
-          <div class="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1 rounded-full border border-white/15 bg-[#13002f]/80 p-1 backdrop-blur-md">
               {VIEW_ORDER.map((id) => {
                 const isActive = viewId === id;
@@ -552,7 +623,7 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
                   <button
                     key={id}
                     type="button"
-                    onClick={() => setViewId(id)}
+                    onClick={() => selectView(id)}
                     aria-pressed={isActive}
                     class={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       isActive
@@ -573,7 +644,7 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
             </a>
           </div>
         ) : (
-          <div class="absolute bottom-4 left-4 right-4 max-w-xl rounded-2xl border border-violet-300/30 bg-[#13002f]/85 p-4 sm:p-5 backdrop-blur-md">
+          <div class="absolute bottom-4 left-4 right-4 z-20 max-w-xl rounded-2xl border border-violet-300/30 bg-[#13002f]/85 p-4 sm:p-5 backdrop-blur-md">
             <div class="flex flex-wrap items-center gap-2">
               {activeView.tier && (
                 <span class="rounded-full border border-violet-300/40 bg-violet-500/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#e9d5ff]">
@@ -607,20 +678,38 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
               <button
                 key={id}
                 type="button"
-                onClick={() => setViewId(id)}
+                onClick={() => selectView(id)}
                 aria-pressed={isActive}
-                class={`rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
+                class={`group overflow-hidden rounded-2xl border text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 ${
                   isActive
                     ? 'border-violet-400 bg-violet-500/15 shadow-sm'
                     : 'border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 hover:border-violet-400/60'
                 }`}
               >
-                <p class="font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
-                  {v.label}
-                </p>
-                <p class="mt-1 font-display text-xs font-semibold leading-snug text-[#13002f] dark:text-[#faeeff]">
-                  {v.title}
-                </p>
+                {v.image ? (
+                  <div class="aspect-video w-full overflow-hidden bg-[#13002f]">
+                    <img
+                      src={v.image}
+                      alt={v.imageAlt ?? v.title}
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div class="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-[#13002f] via-[#2b1068] to-[#7453fa]">
+                    <span class="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#faeeff] backdrop-blur-md">
+                      Live WebGL
+                    </span>
+                  </div>
+                )}
+                <div class="p-3.5">
+                  <p class="font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
+                    {v.label}
+                  </p>
+                  <p class="mt-1 font-display text-xs font-semibold leading-snug text-[#13002f] dark:text-[#faeeff]">
+                    {v.title}
+                  </p>
+                </div>
               </button>
             );
           })}
