@@ -39,9 +39,9 @@ const tiers = [
   },
 ];
 
-const heading = 'font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]';
-const eyebrow = 'text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300';
-const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text-[#bdb8c5]';
+const heading = 'font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#04070d] dark:text-[#f8fafc]';
+const eyebrow = 'text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300';
+const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]';
 ---
 
 <MarketingLayout
@@ -84,7 +84,7 @@ const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text
   </section>
 
   <!-- 02 · Measured Multi-OS Benchmarks -->
-  <section id="benchmarks" class="border-y border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#160336]/70 scroll-mt-24">
+  <section id="benchmarks" class="border-y border-blue-200/70 dark:border-white/10 bg-[#f1f5f9] dark:bg-[#070d19]/70 scroll-mt-24">
     <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
         <p class={eyebrow}>02 · Benchmarks</p>
@@ -115,7 +115,7 @@ const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text
   </section>
 
   <!-- 04 · Hardware Requirements -->
-  <section id="requirements" class="border-y border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#160336]/70 scroll-mt-24">
+  <section id="requirements" class="border-y border-blue-200/70 dark:border-white/10 bg-[#f1f5f9] dark:bg-[#070d19]/70 scroll-mt-24">
     <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
         <p class={eyebrow}>04 · Requirements</p>
@@ -138,15 +138,15 @@ const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text
           Cleanly layered from the custom Linux 7.3.4 kernel up to KDE Plasma 6 and Windows Mode.
         </p>
       </div>
-      <a href="/docs/developer/architecture/" class="text-sm font-semibold text-violet-700 dark:text-violet-300 hover:underline">
+      <a href="/docs/developer/architecture/" class="text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline">
         Full architecture spec →
       </a>
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {tiers.map((item) => (
-        <article class="group overflow-hidden rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 shadow-xs transition-colors hover:border-violet-400/60">
-          <div class="aspect-video overflow-hidden bg-[#13002f]">
+        <article class="group overflow-hidden rounded-2xl border border-blue-200/80 dark:border-white/10 bg-white dark:bg-[#0a1222]/80 shadow-xs transition-colors hover:border-blue-400/60">
+          <div class="aspect-video overflow-hidden bg-[#04070d]">
             <img
               src={item.image}
               alt={`${item.tier}: ${item.title} 3D render`}
@@ -155,17 +155,17 @@ const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text
             />
           </div>
           <div class="p-5">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">
               {item.tier}
             </span>
-            <h3 class="mt-1.5 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">{item.description}</p>
+            <h3 class="mt-1.5 font-display text-base font-semibold text-[#04070d] dark:text-[#f8fafc]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94a3b8]">{item.description}</p>
           </div>
         </article>
       ))}
     </div>
 
-    <div class="relative mt-14 overflow-hidden rounded-3xl border border-white/15 bg-[#13002f] px-6 py-12 text-center sm:px-12">
+    <div class="relative mt-14 overflow-hidden rounded-3xl border border-white/15 bg-[#04070d] px-6 py-12 text-center sm:px-12">
       <img
         src="/assets/gradient-wave-mid.svg"
         alt=""
@@ -173,10 +173,10 @@ const lede = 'mt-3 text-sm sm:text-base leading-relaxed text-[#524769] dark:text
         class="pointer-events-none select-none absolute -bottom-24 left-1/2 w-[125%] max-w-none -translate-x-1/2 opacity-70 mix-blend-lighten"
       />
       <div class="relative z-10">
-        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#faeeff]">Ready to try FeatherOS v{releases.latestStable}?</h3>
-        <p class="mx-auto mt-2 max-w-lg text-sm text-[#bdb8c5]">Download the verified ISO parts straight from GitHub Releases.</p>
+        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#f8fafc]">Ready to try FeatherOS v{releases.latestStable}?</h3>
+        <p class="mx-auto mt-2 max-w-lg text-sm text-[#94a3b8]">Download the verified ISO parts straight from GitHub Releases.</p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <a href="/download/" class="rounded-full border border-white/80 bg-[#1a073a]/70 px-7 py-3 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-[#1a073a] transition-colors">
+          <a href="/download/" class="rounded-full border border-white/80 bg-[#0a1222]/70 px-7 py-3 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-[#0a1222] transition-colors">
             Download FeatherOS
           </a>
           <a href="/docs/getting-started/overview/" class="rounded-full border border-white/20 bg-white/10 px-7 py-3 font-display text-sm font-medium text-[#f6f5f5] backdrop-blur-md hover:bg-white/20 transition-colors">

@@ -33,24 +33,24 @@ const rows = [
 ];
 ---
 
-<div class="overflow-hidden rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] shadow-xs">
+<div class="overflow-hidden rounded-2xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] shadow-xs">
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
-      <thead class="border-b border-violet-200 dark:border-white/10 bg-violet-50 dark:bg-[#13002f]/60 text-xs uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">
+      <thead class="border-b border-blue-200 dark:border-white/10 bg-blue-50 dark:bg-[#04070d]/60 text-xs uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">
         <tr>
           <th class="px-5 py-3.5 font-semibold">Component</th>
           <th class="px-5 py-3.5 font-semibold">Minimum</th>
           <th class="px-5 py-3.5 font-semibold">Recommended</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-violet-200 dark:divide-white/10">
+      <tbody class="divide-y divide-blue-200 dark:divide-white/10">
         {rows.map((row) => (
-          <tr class="hover:bg-violet-50/70 dark:hover:bg-white/10">
-            <td class="px-5 py-3.5 font-semibold text-[#13002f] dark:text-white whitespace-nowrap">
+          <tr class="hover:bg-blue-50/70 dark:hover:bg-white/10">
+            <td class="px-5 py-3.5 font-semibold text-[#04070d] dark:text-white whitespace-nowrap">
               {row.component}
             </td>
-            <td class="px-5 py-3.5 text-[#524769] dark:text-[#e4dcf2]">{row.minimum}</td>
-            <td class="px-5 py-3.5 text-[#13002f] dark:text-violet-200 font-medium">{row.recommended}</td>
+            <td class="px-5 py-3.5 text-[#475569] dark:text-[#cbd5e1]">{row.minimum}</td>
+            <td class="px-5 py-3.5 text-[#04070d] dark:text-blue-200 font-medium">{row.recommended}</td>
           </tr>
         ))}
       </tbody>

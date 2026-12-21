@@ -80,7 +80,7 @@ const FLASH_TOOL_TABS: readonly { id: FlashTool; label: string }[] = [
 
 function channelBadgeClass(id: string): string {
   if (id === 'stable') {
-    return 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30';
+    return 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30';
   }
   return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
 }
@@ -122,10 +122,10 @@ function ChannelSelector({
               type="button"
               onClick={() => onSelect(ch.id)}
               aria-pressed={isActive}
-              class={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
+              class={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
                 isActive
-                  ? 'border-violet-500 bg-violet-500/10 text-violet-700 dark:border-violet-400 dark:bg-violet-400/15 dark:text-violet-200 shadow-xs'
-                  : 'border-violet-200 dark:border-white/15 bg-white dark:bg-[#1a073a] text-[#524769] dark:text-[#e4dcf2] hover:border-violet-200 dark:hover:border-white/15'
+                  ? 'border-blue-500 bg-blue-500/10 text-blue-700 dark:border-blue-400 dark:bg-blue-400/15 dark:text-blue-200 shadow-xs'
+                  : 'border-blue-200 dark:border-white/15 bg-white dark:bg-[#0a1222] text-[#475569] dark:text-[#cbd5e1] hover:border-blue-200 dark:hover:border-white/15'
               }`}
             >
               <span>{ch.label}</span>
@@ -137,7 +137,7 @@ function ChannelSelector({
         })}
       </div>
       {description && (
-        <p class="mt-3 text-sm text-[#524769] dark:text-[#bdb8c5]">{description}</p>
+        <p class="mt-3 text-sm text-[#475569] dark:text-[#94a3b8]">{description}</p>
       )}
     </section>
   );
@@ -153,27 +153,27 @@ function EmptyChannelState({
   onSwitchStable,
 }: Readonly<EmptyChannelStateProps>) {
   return (
-    <div class="rounded-2xl border border-dashed border-violet-200 dark:border-white/15 bg-white dark:bg-[#1a073a] p-10 text-center">
-      <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 dark:bg-white/10 text-[#6a5c85] dark:text-[#bdb8c5]">
+    <div class="rounded-2xl border border-dashed border-blue-200 dark:border-white/15 bg-white dark:bg-[#0a1222] p-10 text-center">
+      <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 dark:bg-white/10 text-[#64748b] dark:text-[#94a3b8]">
         <Terminal class="h-6 w-6" />
       </div>
-      <h2 class="mt-4 text-lg font-bold text-[#13002f] dark:text-white">
+      <h2 class="mt-4 text-lg font-bold text-[#04070d] dark:text-white">
         No pre-release builds active right now
       </h2>
-      <p class="mx-auto mt-2 max-w-lg text-sm text-[#524769] dark:text-[#bdb8c5]">
+      <p class="mx-auto mt-2 max-w-lg text-sm text-[#475569] dark:text-[#94a3b8]">
         All current releases are published on the Stable channel. Switch back to Stable to grab v{latestStable}, or build directly from source.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         <button
           type="button"
           onClick={onSwitchStable}
-          class="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 transition-colors cursor-pointer"
+          class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer"
         >
           Switch to Stable (v{latestStable})
         </button>
         <a
           href="/docs/developer/building/"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 dark:border-white/15 px-4 py-2 text-sm font-semibold text-[#3b2d57] dark:text-[#e4dcf2] hover:border-violet-400/60 transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 dark:border-white/15 px-4 py-2 text-sm font-semibold text-[#334155] dark:text-[#cbd5e1] hover:border-blue-400/60 transition-colors"
         >
           Build from source
           <ArrowUpRight class="h-4 w-4" />
@@ -197,44 +197,44 @@ function ActiveReleaseOverview({
   const isoSuffix = release.isoBuild ? ` (ISO ${release.isoBuild})` : '';
   return (
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div class="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-violet-500/30 bg-linear-to-br from-white via-violet-50/40 to-violet-50 dark:from-[#1a073a] dark:via-[#1a073a] dark:to-[#25134d] p-6 sm:p-8 shadow-sm">
+      <div class="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-blue-500/30 bg-linear-to-br from-white via-blue-50/40 to-blue-50 dark:from-[#0a1222] dark:via-[#0a1222] dark:to-[#0f1c36] p-6 sm:p-8 shadow-sm">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${channelBadgeClass(channel.id)}`}>
               v{release.version}{isoSuffix} · {release.codename}
             </span>
-            <span class="text-xs font-mono text-[#6a5c85] dark:text-[#bdb8c5]">
+            <span class="text-xs font-mono text-[#64748b] dark:text-[#94a3b8]">
               Released {release.releaseDate}
             </span>
           </div>
 
-          <h2 class="mt-5 font-mono text-lg sm:text-2xl font-bold break-all text-[#13002f] dark:text-white">
+          <h2 class="mt-5 font-mono text-lg sm:text-2xl font-bold break-all text-[#04070d] dark:text-white">
             {artifact.filename}
           </h2>
-          <p class="mt-1.5 text-sm text-[#524769] dark:text-[#bdb8c5]">
+          <p class="mt-1.5 text-sm text-[#475569] dark:text-[#94a3b8]">
             {artifact.archLabel} · Debian 13 (Trixie) · KDE Plasma 6 · Linux 7.3.4
           </p>
 
-          <dl class="mt-5 grid grid-cols-3 gap-4 rounded-xl border border-violet-200/80 dark:border-white/10 bg-white/80 dark:bg-[#13002f]/70 p-4">
+          <dl class="mt-5 grid grid-cols-3 gap-4 rounded-xl border border-blue-200/80 dark:border-white/10 bg-white/80 dark:bg-[#04070d]/70 p-4">
             <div>
-              <dt class="text-[11px] uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">Total Size</dt>
-              <dd class="mt-1 text-sm font-bold font-mono text-[#13002f] dark:text-white">{artifact.size}</dd>
+              <dt class="text-[11px] uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">Total Size</dt>
+              <dd class="mt-1 text-sm font-bold font-mono text-[#04070d] dark:text-white">{artifact.size}</dd>
             </div>
             <div>
-              <dt class="text-[11px] uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">Format</dt>
-              <dd class="mt-1 text-sm font-bold text-[#13002f] dark:text-white">{artifact.format}</dd>
+              <dt class="text-[11px] uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">Format</dt>
+              <dd class="mt-1 text-sm font-bold text-[#04070d] dark:text-white">{artifact.format}</dd>
             </div>
             <div>
-              <dt class="text-[11px] uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">License</dt>
-              <dd class="mt-1 text-sm font-bold font-mono text-violet-600 dark:text-violet-400">GPL-3.0</dd>
+              <dt class="text-[11px] uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">License</dt>
+              <dd class="mt-1 text-sm font-bold font-mono text-blue-600 dark:text-blue-400">GPL-3.0</dd>
             </div>
           </dl>
 
           <div class="mt-6 space-y-2.5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">
               1. Download all 3 files into the same folder
             </p>
-            <p class="text-xs text-[#6a5c85] dark:text-[#bdb8c5]">
+            <p class="text-xs text-[#64748b] dark:text-[#94a3b8]">
               Because the ISO exceeds GitHub&apos;s 2 GiB single-asset limit, it is split into two parts plus a SHA-256 checksum file.
             </p>
 
@@ -243,7 +243,7 @@ function ActiveReleaseOverview({
                 <a
                   key={part.name}
                   href={part.url}
-                  class="flex items-center justify-between gap-3 rounded-xl border border-violet-500/30 bg-violet-600 hover:bg-violet-700 text-white px-4 py-3 text-sm font-semibold transition-colors shadow-xs"
+                  class="flex items-center justify-between gap-3 rounded-xl border border-blue-500/30 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 text-sm font-semibold transition-colors shadow-xs"
                 >
                   <span class="flex items-center gap-2 min-w-0">
                     <Download class="h-4 w-4 shrink-0" />
@@ -257,31 +257,31 @@ function ActiveReleaseOverview({
 
               <a
                 href={artifact.checksumUrl}
-                class="flex items-center justify-between gap-3 rounded-xl border border-violet-200 dark:border-white/15 bg-white dark:bg-[#13002f] hover:border-violet-400/60 text-[#25134d] dark:text-[#e4dcf2] px-4 py-2.5 text-sm font-medium transition-colors"
+                class="flex items-center justify-between gap-3 rounded-xl border border-blue-200 dark:border-white/15 bg-white dark:bg-[#04070d] hover:border-blue-400/60 text-[#0f1c36] dark:text-[#cbd5e1] px-4 py-2.5 text-sm font-medium transition-colors"
               >
                 <span class="flex items-center gap-2 min-w-0">
-                  <ShieldCheck class="h-4 w-4 shrink-0 text-violet-500" />
+                  <ShieldCheck class="h-4 w-4 shrink-0 text-blue-500" />
                   <span class="font-mono text-xs sm:text-sm truncate">{artifact.filename}.sha256</span>
                 </span>
-                <span class="shrink-0 font-mono text-xs text-[#6a5c85] dark:text-[#bdb8c5]">Checksum</span>
+                <span class="shrink-0 font-mono text-xs text-[#64748b] dark:text-[#94a3b8]">Checksum</span>
               </a>
             </div>
           </div>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-violet-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="mt-6 pt-4 border-t border-blue-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
           <a
             href={release.releaseUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 font-semibold text-violet-700 dark:text-violet-400 hover:underline"
+            class="inline-flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-400 hover:underline"
           >
             Open GitHub Release v{release.version}
             <ExternalLink class="h-3.5 w-3.5" />
           </a>
           <a
             href={release.notesUrl}
-            class="inline-flex items-center gap-1 font-semibold text-[#524769] dark:text-[#e4dcf2] hover:text-violet-600 dark:hover:text-violet-400"
+            class="inline-flex items-center gap-1 font-semibold text-[#475569] dark:text-[#cbd5e1] hover:text-blue-600 dark:hover:text-blue-400"
           >
             Full changelog notes →
           </a>
@@ -289,15 +289,15 @@ function ActiveReleaseOverview({
       </div>
 
       <div class="lg:col-span-5 flex flex-col justify-between gap-6">
-        <div class="rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] p-6 space-y-4">
-          <h3 class="flex items-center gap-2 text-base font-bold text-[#13002f] dark:text-white">
-            <Info class="h-4 w-4 text-violet-500" />
+        <div class="rounded-2xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] p-6 space-y-4">
+          <h3 class="flex items-center gap-2 text-base font-bold text-[#04070d] dark:text-white">
+            <Info class="h-4 w-4 text-blue-500" />
             What&apos;s New in v{release.version}
           </h3>
-          <ul class="space-y-2.5 text-sm text-[#524769] dark:text-[#e4dcf2]">
+          <ul class="space-y-2.5 text-sm text-[#475569] dark:text-[#cbd5e1]">
             {release.highlights.map((note) => (
               <li key={note} class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" aria-hidden="true" />
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden="true" />
                 <span>{note}</span>
               </li>
             ))}
@@ -326,21 +326,21 @@ function VerifySection({ artifact, joinOs, onSelectOs }: Readonly<VerifySectionP
   return (
     <section
       aria-label="Reassemble and verify ISO integrity"
-      class="rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] p-6 sm:p-8 space-y-5"
+      class="rounded-2xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] p-6 sm:p-8 space-y-5"
     >
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 class="flex items-center gap-2 text-lg font-bold text-[#13002f] dark:text-white">
-            <ShieldCheck class="h-5 w-5 text-violet-500" />
+          <h2 class="flex items-center gap-2 text-lg font-bold text-[#04070d] dark:text-white">
+            <ShieldCheck class="h-5 w-5 text-blue-500" />
             2. Reassemble &amp; Verify SHA-256
           </h2>
-          <p class="mt-1 text-sm text-[#524769] dark:text-[#bdb8c5]">
+          <p class="mt-1 text-sm text-[#475569] dark:text-[#94a3b8]">
             Join <code class="font-mono">part.aa</code> + <code class="font-mono">part.ab</code> into <code class="font-mono">{artifact.filename}</code> and confirm the SHA-256 matches before flashing.
           </p>
         </div>
         <a
           href="/docs/installation/usb-flashing/"
-          class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline inline-flex items-center gap-1"
+          class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
         >
           Full guide
           <ArrowUpRight class="h-3.5 w-3.5" />
@@ -362,8 +362,8 @@ function VerifySection({ artifact, joinOs, onSelectOs }: Readonly<VerifySectionP
               onClick={() => onSelectOs(os.id)}
               class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 joinOs === os.id
-                  ? 'bg-[#13002f] text-white dark:bg-violet-400 dark:text-[#13002f]'
-                  : 'bg-violet-100 text-[#524769] hover:bg-violet-100 dark:bg-white/10 dark:text-[#e4dcf2] dark:hover:bg-white/15'
+                  ? 'bg-[#04070d] text-white dark:bg-blue-400 dark:text-[#04070d]'
+                  : 'bg-blue-100 text-[#475569] hover:bg-blue-100 dark:bg-white/10 dark:text-[#cbd5e1] dark:hover:bg-white/15'
               }`}
             >
               {os.label}
@@ -388,19 +388,19 @@ function FlashToolContent({ tool, filename }: Readonly<FlashToolContentProps>) {
     case 'rufus':
       return (
         <p>
-          Open <strong>Rufus</strong> on Windows, select your USB device (4 GB+) and <code class="font-mono text-[#13002f] dark:text-[#e4dcf2]">{filename}</code>, click <strong>START</strong>, and choose <strong>Write in DD Image mode</strong> when prompted.
+          Open <strong>Rufus</strong> on Windows, select your USB device (4 GB+) and <code class="font-mono text-[#04070d] dark:text-[#cbd5e1]">{filename}</code>, click <strong>START</strong>, and choose <strong>Write in DD Image mode</strong> when prompted.
         </p>
       );
     case 'etcher':
       return (
         <p>
-          Launch <strong>balenaEtcher</strong> on Windows, macOS, or Linux, click <em>Flash from file</em>, select <code class="font-mono text-[#13002f] dark:text-[#e4dcf2]">{filename}</code>, choose your USB drive, and flash.
+          Launch <strong>balenaEtcher</strong> on Windows, macOS, or Linux, click <em>Flash from file</em>, select <code class="font-mono text-[#04070d] dark:text-[#cbd5e1]">{filename}</code>, choose your USB drive, and flash.
         </p>
       );
     case 'ventoy':
       return (
         <p>
-          Install <strong>Ventoy</strong> onto your USB drive once, then copy <code class="font-mono text-[#13002f] dark:text-[#e4dcf2]">{filename}</code> directly onto the drive&apos;s data partition.
+          Install <strong>Ventoy</strong> onto your USB drive once, then copy <code class="font-mono text-[#04070d] dark:text-[#cbd5e1]">{filename}</code> directly onto the drive&apos;s data partition.
         </p>
       );
     case 'dd':
@@ -426,13 +426,13 @@ function FlashSection({
   onSelectTool,
 }: Readonly<FlashSectionProps>) {
   return (
-    <section class="rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] p-6 sm:p-8">
+    <section class="rounded-2xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] p-6 sm:p-8">
       <div class="flex items-center justify-between gap-3">
-        <h2 class="flex items-center gap-2 text-lg font-bold text-[#13002f] dark:text-white">
-          <Usb class="h-5 w-5 text-violet-500" />
+        <h2 class="flex items-center gap-2 text-lg font-bold text-[#04070d] dark:text-white">
+          <Usb class="h-5 w-5 text-blue-500" />
           3. Flash to USB Drive
         </h2>
-        <a href="/docs/installation/usb-flashing/" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline">
+        <a href="/docs/installation/usb-flashing/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
           Detailed flashing steps →
         </a>
       </div>
@@ -448,8 +448,8 @@ function FlashSection({
             onClick={() => onSelectTool(tool.id)}
             class={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               flashTool === tool.id
-                ? 'bg-violet-500/10 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300 border border-violet-500/30'
-                : 'border border-violet-200 dark:border-white/15 text-[#524769] dark:text-[#e4dcf2]'
+                ? 'bg-blue-500/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 border border-blue-500/30'
+                : 'border border-blue-200 dark:border-white/15 text-[#475569] dark:text-[#cbd5e1]'
             }`}
           >
             {tool.label}
@@ -460,7 +460,7 @@ function FlashSection({
         id="flash-panel"
         role="tabpanel"
         aria-labelledby={`flash-tab-${flashTool}`}
-        class="mt-4 text-sm text-[#524769] dark:text-[#bdb8c5] leading-relaxed space-y-3"
+        class="mt-4 text-sm text-[#475569] dark:text-[#94a3b8] leading-relaxed space-y-3"
       >
         <FlashToolContent tool={flashTool} filename={filename} />
       </div>
@@ -480,18 +480,18 @@ function ReleaseArchiveTable({
   onSelectVersion,
 }: Readonly<ReleaseArchiveTableProps>) {
   return (
-    <section class="rounded-2xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] overflow-hidden">
-      <div class="border-b border-violet-200 dark:border-white/10 px-6 py-4">
-        <h2 class="text-base font-bold text-[#13002f] dark:text-white">
+    <section class="rounded-2xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] overflow-hidden">
+      <div class="border-b border-blue-200 dark:border-white/10 px-6 py-4">
+        <h2 class="text-base font-bold text-[#04070d] dark:text-white">
           All FeatherOS Releases ({releases.length})
         </h2>
-        <p class="text-xs text-[#6a5c85] dark:text-[#bdb8c5] mt-0.5">
+        <p class="text-xs text-[#64748b] dark:text-[#94a3b8] mt-0.5">
           Click any version to load its download parts and SHA-256 checksum above.
         </p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="border-b border-violet-200 dark:border-white/10 bg-violet-50 dark:bg-[#13002f]/60 text-xs uppercase tracking-wider text-[#6a5c85] dark:text-[#bdb8c5]">
+          <thead class="border-b border-blue-200 dark:border-white/10 bg-blue-50 dark:bg-[#04070d]/60 text-xs uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">
             <tr>
               <th class="px-6 py-3 font-semibold">Release</th>
               <th class="px-6 py-3 font-semibold">ISO</th>
@@ -500,32 +500,32 @@ function ReleaseArchiveTable({
               <th class="px-6 py-3 font-semibold text-right">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-violet-200 dark:divide-white/10">
+          <tbody class="divide-y divide-blue-200 dark:divide-white/10">
             {releases.map((rel) => {
               const art = rel.artifacts[0];
               const isSelected = activeVersion === rel.version;
               return (
                 <tr
                   key={rel.version}
-                  class={isSelected ? 'bg-violet-500/10 dark:bg-violet-400/10' : 'hover:bg-violet-50/70 dark:hover:bg-white/10'}
+                  class={isSelected ? 'bg-blue-500/10 dark:bg-blue-400/10' : 'hover:bg-blue-50/70 dark:hover:bg-white/10'}
                 >
                   <td class="px-6 py-3.5 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => onSelectVersion(rel.version)}
-                      class="font-mono font-semibold text-violet-700 dark:text-violet-300 hover:underline cursor-pointer"
+                      class="font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline cursor-pointer"
                     >
                       v{rel.version}
                     </button>
-                    <span class="ml-2 text-xs text-[#6a5c85] dark:text-[#bdb8c5]">{rel.codename}</span>
+                    <span class="ml-2 text-xs text-[#64748b] dark:text-[#94a3b8]">{rel.codename}</span>
                   </td>
-                  <td class="px-6 py-3.5 font-mono text-xs text-[#524769] dark:text-[#e4dcf2]">
+                  <td class="px-6 py-3.5 font-mono text-xs text-[#475569] dark:text-[#cbd5e1]">
                     {art?.filename}
                   </td>
-                  <td class="px-6 py-3.5 font-mono text-xs text-[#524769] dark:text-[#e4dcf2]">
+                  <td class="px-6 py-3.5 font-mono text-xs text-[#475569] dark:text-[#cbd5e1]">
                     {art?.size}
                   </td>
-                  <td class="px-6 py-3.5 font-mono text-xs text-[#6a5c85] dark:text-[#bdb8c5]">
+                  <td class="px-6 py-3.5 font-mono text-xs text-[#64748b] dark:text-[#94a3b8]">
                     {rel.releaseDate}
                   </td>
                   <td class="px-6 py-3.5 text-right whitespace-nowrap space-x-3">
@@ -533,14 +533,14 @@ function ReleaseArchiveTable({
                       href={rel.releaseUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline"
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
                       GitHub
                       <ExternalLink class="h-3 w-3" />
                     </a>
                     <a
                       href={rel.notesUrl}
-                      class="inline-flex items-center gap-1 text-xs font-semibold text-[#524769] dark:text-[#e4dcf2] hover:underline"
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-[#475569] dark:text-[#cbd5e1] hover:underline"
                     >
                       Notes
                     </a>

@@ -111,7 +111,7 @@ const pathways = [
   transparentHeader={true}
 >
   <!-- 1. Centered Flagship Hero + Live Desktop Stage -->
-  <section class="relative isolate overflow-hidden border-b border-white/10 bg-[#13002f] text-[#faeeff]">
+  <section class="relative isolate overflow-hidden border-b border-white/10 bg-[#04070d] text-[#f8fafc]">
     <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
       <img
         src="/assets/gradient-wave-back.svg"
@@ -123,50 +123,50 @@ const pathways = [
         alt=""
         class="absolute left-1/2 top-[26%] w-[min(140%,1280px)] max-w-none -translate-x-1/2 opacity-55 mix-blend-lighten"
       />
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(19,0,47,0.35),rgba(19,0,47,0.92)_78%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(4,7,13,0.35),rgba(4,7,13,0.92)_78%)]"></div>
     </div>
 
     <div class="relative z-10 mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <a
           href="/docs/changelog/"
-          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-xs text-violet-100 backdrop-blur-md transition-colors hover:bg-white/15"
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-xs text-blue-100 backdrop-blur-md transition-colors hover:bg-white/15"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-violet-300" aria-hidden="true"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-300" aria-hidden="true"></span>
           <span>FeatherOS v{releases.latestStable} · Debian 13 + KDE Plasma 6</span>
           <span aria-hidden="true">→</span>
         </a>
 
-        <h1 class="mt-7 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#faeeff] sm:text-6xl lg:text-[76px]">
+        <h1 class="mt-7 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#f8fafc] sm:text-6xl lg:text-[76px]">
           Linux, Built for{' '}
-          <span class="bg-linear-to-r from-[#c4b5fd] via-[#e9d5ff] to-white bg-clip-text text-transparent">
+          <span class="bg-linear-to-r from-[#93c5fd] via-[#bfdbfe] to-white bg-clip-text text-transparent">
             Local Intelligence.
           </span>
         </h1>
 
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-[#cbc4d8] sm:text-lg">
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-[#cbd5e1] sm:text-lg">
           Run private SLM and vision models offline, switch seamlessly into Windows 11 RemoteApp windows, and recover any broken upgrade straight from GRUB.
         </p>
 
         <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="/download/"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[#f4efff] px-7 py-3.5 font-display text-sm font-semibold text-[#13002f] shadow-lg transition-transform hover:-translate-y-0.5"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#eff6ff] px-7 py-3.5 font-display text-sm font-semibold text-[#04070d] shadow-lg transition-transform hover:-translate-y-0.5"
           >
             <span>Download v{releases.latestStable}</span>
-            <span class="rounded-full bg-[#13002f]/10 px-2 py-0.5 font-mono text-[11px]">
+            <span class="rounded-full bg-[#04070d]/10 px-2 py-0.5 font-mono text-[11px]">
               {artifact?.size ?? '3.09 GiB'}
             </span>
           </a>
           <a
             href="/explore/"
-            class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-display text-sm font-medium text-[#faeeff] backdrop-blur-md transition-colors hover:bg-white/20"
+            class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-display text-sm font-medium text-[#f8fafc] backdrop-blur-md transition-colors hover:bg-white/20"
           >
             Explore Benchmarks
           </a>
           <a
             href="/docs/"
-            class="inline-flex items-center gap-1.5 rounded-full px-4 py-3.5 font-display text-sm font-medium text-violet-200 transition-colors hover:text-white"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-3.5 font-display text-sm font-medium text-blue-200 transition-colors hover:text-white"
           >
             Read Docs →
           </a>
@@ -176,9 +176,9 @@ const pathways = [
       <!-- Compact 4-Metric Spec Ribbon -->
       <dl class="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 text-center backdrop-blur-md sm:grid-cols-4">
         {heroSpecs.map((spec) => (
-          <div class="bg-[#13002f]/70 px-4 py-4">
-            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#bdb8c5]">{spec.label}</dt>
-            <dd class="mt-1 font-display text-lg font-semibold text-[#faeeff] sm:text-xl">{spec.value}</dd>
+          <div class="bg-[#04070d]/70 px-4 py-4">
+            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#94a3b8]">{spec.label}</dt>
+            <dd class="mt-1 font-display text-lg font-semibold text-[#f8fafc] sm:text-xl">{spec.value}</dd>
           </div>
         ))}
       </dl>
@@ -194,16 +194,16 @@ const pathways = [
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
       <div class="max-w-2xl">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
           System Architecture
         </p>
-        <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#04070d] dark:text-[#f8fafc] sm:text-4xl">
           Four layers engineered to work as one
         </h2>
       </div>
       <a
         href="/docs/developer/architecture/"
-        class="text-sm font-semibold text-violet-700 dark:text-violet-300 hover:underline whitespace-nowrap"
+        class="text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline whitespace-nowrap"
       >
         Full architecture spec →
       </a>
@@ -213,29 +213,29 @@ const pathways = [
       {pillars.map((item) => (
         <a
           href={item.href}
-          class="fos-3d-card group flex flex-col overflow-hidden rounded-3xl border border-violet-200/80 bg-white shadow-xs transition-colors hover:border-violet-400/70 dark:border-white/10 dark:bg-[#1a073a]/80"
+          class="fos-3d-card group flex flex-col overflow-hidden rounded-3xl border border-blue-200/80 bg-white shadow-xs transition-colors hover:border-blue-400/70 dark:border-white/10 dark:bg-[#0a1222]/80"
         >
-          <div class="relative aspect-16/9 w-full overflow-hidden bg-[#13002f]">
+          <div class="relative aspect-16/9 w-full overflow-hidden bg-[#04070d]">
             <img
               src={item.image}
               alt={item.alt}
               class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
-            <span class="absolute top-4 left-4 rounded-full border border-white/20 bg-[#13002f]/75 px-3 py-1 font-mono text-[11px] font-semibold text-[#e9d5ff] backdrop-blur-md">
+            <span class="absolute top-4 left-4 rounded-full border border-white/20 bg-[#04070d]/75 px-3 py-1 font-mono text-[11px] font-semibold text-[#bfdbfe] backdrop-blur-md">
               {item.tag}
             </span>
           </div>
           <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
             <div>
-              <h3 class="font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+              <h3 class="font-display text-xl font-semibold text-[#04070d] dark:text-[#f8fafc] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 {item.title}
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
+              <p class="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#94a3b8]">
                 {item.summary}
               </p>
             </div>
-            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300">
               Read specification
               <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </span>
@@ -246,14 +246,14 @@ const pathways = [
   </section>
 
   <!-- 3. Measured Benchmarks (Bars Left, Summary Right) -->
-  <section class="border-y border-violet-200/70 bg-[#f4f1fb] dark:border-white/10 dark:bg-[#160336]/70">
+  <section class="border-y border-blue-200/70 bg-[#f1f5f9] dark:border-white/10 dark:bg-[#070d19]/70">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
-      <div class="rounded-2xl border border-violet-200/80 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#1a073a]/85 sm:p-8 space-y-4">
-        <div class="flex items-center justify-between border-b border-violet-200/70 pb-3 dark:border-white/10">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+      <div class="rounded-2xl border border-blue-200/80 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#0a1222]/85 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between border-b border-blue-200/70 pb-3 dark:border-white/10">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">
             systemd-analyze graphical.target
           </span>
-          <span class="font-mono text-xs text-[#6a5c85] dark:text-[#bdb8c5]">Lower is faster</span>
+          <span class="font-mono text-xs text-[#64748b] dark:text-[#94a3b8]">Lower is faster</span>
         </div>
 
         <div class="space-y-3.5 pt-1">
@@ -262,16 +262,16 @@ const pathways = [
             return (
               <div>
                 <div class="mb-1 flex items-center justify-between text-xs">
-                  <span class={row.isFeather ? 'font-bold text-violet-700 dark:text-violet-300' : 'text-[#524769] dark:text-[#bdb8c5]'}>
+                  <span class={row.isFeather ? 'font-bold text-blue-700 dark:text-blue-300' : 'text-[#475569] dark:text-[#94a3b8]'}>
                     {row.system}
                   </span>
-                  <span class={row.isFeather ? 'font-mono font-bold text-violet-700 dark:text-violet-300' : 'font-mono text-[#6a5c85] dark:text-[#9c92ad]'}>
+                  <span class={row.isFeather ? 'font-mono font-bold text-blue-700 dark:text-blue-300' : 'font-mono text-[#64748b] dark:text-[#64748b]'}>
                     {row.display}
                   </span>
                 </div>
-                <div class="h-2.5 w-full overflow-hidden rounded-full bg-violet-100 dark:bg-white/10">
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-blue-100 dark:bg-white/10">
                   <div
-                    class={row.isFeather ? 'h-full rounded-full bg-linear-to-r from-[#7453fa] to-[#c4b5fd]' : 'h-full rounded-full bg-violet-300/70 dark:bg-white/25'}
+                    class={row.isFeather ? 'h-full rounded-full bg-linear-to-r from-[#2563eb] to-[#93c5fd]' : 'h-full rounded-full bg-blue-300/70 dark:bg-white/25'}
                     style={`width: ${pct}%`}
                   />
                 </div>
@@ -282,18 +282,18 @@ const pathways = [
       </div>
 
       <div class="space-y-5">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
           November 2026 Phoronix Suite
         </p>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#04070d] dark:text-[#f8fafc] sm:text-4xl">
           5.52 s cold boot, tested against five desktops.
         </h2>
-        <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5] sm:text-base">
+        <p class="text-sm leading-6 text-[#475569] dark:text-[#94a3b8] sm:text-base">
           Every timing on this site comes from repeatable Phoronix Test Suite and <code class="font-mono">systemd-analyze</code> runs comparing FeatherOS with Ubuntu 26.04.1, CachyOS, Linux Mint 22.3, Zorin OS 18.1, and Windows 11 Pro 26H2.
         </p>
         <a
           href="/explore/#benchmarks"
-          class="inline-flex items-center gap-2 rounded-full border border-violet-300 bg-white px-5 py-2.5 text-sm font-semibold text-violet-800 transition-colors hover:border-violet-500 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+          class="inline-flex items-center gap-2 rounded-full border border-blue-300 bg-white px-5 py-2.5 text-sm font-semibold text-blue-800 transition-colors hover:border-blue-500 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
         >
           Inspect all 8 benchmarks →
         </a>
@@ -304,22 +304,22 @@ const pathways = [
   <!-- 4. Split-ISO Quick Start Flow -->
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 space-y-10">
     <div class="max-w-2xl">
-      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
         Fast Setup
       </p>
-      <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+      <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#04070d] dark:text-[#f8fafc] sm:text-4xl">
         Reassemble, verify, and boot in four steps
       </h2>
     </div>
 
     <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {installFlow.map((item) => (
-        <li class="rounded-2xl border border-violet-200/80 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#1a073a]/80">
-          <span class="inline-flex h-7 items-center rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 font-mono text-xs font-bold text-violet-700 dark:text-violet-200">
+        <li class="rounded-2xl border border-blue-200/80 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#0a1222]/80">
+          <span class="inline-flex h-7 items-center rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 font-mono text-xs font-bold text-blue-700 dark:text-blue-200">
             {item.step}
           </span>
-          <h3 class="mt-3.5 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-[#524769] dark:text-[#bdb8c5]">{item.detail}</p>
+          <h3 class="mt-3.5 font-display text-base font-semibold text-[#04070d] dark:text-[#f8fafc]">{item.title}</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94a3b8]">{item.detail}</p>
         </li>
       ))}
     </ol>
@@ -337,26 +337,26 @@ const pathways = [
   </section>
 
   <!-- 5. Role-Based Pathways -->
-  <section class="border-t border-violet-200/70 bg-[#f4f1fb] dark:border-white/10 dark:bg-[#160336]/70">
+  <section class="border-t border-blue-200/70 bg-[#f1f5f9] dark:border-white/10 dark:bg-[#070d19]/70">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         {pathways.map((item) => (
           <a
             href={item.href}
-            class="group flex flex-col justify-between rounded-2xl border border-violet-200/80 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-[#1a073a]/80"
+            class="group flex flex-col justify-between rounded-2xl border border-blue-200/80 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-400/70 dark:border-white/10 dark:bg-[#0a1222]/80"
           >
             <div>
-              <span class="inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-200">
+              <span class="inline-flex rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-200">
                 {item.badge}
               </span>
-              <h3 class="mt-4 font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+              <h3 class="mt-4 font-display text-xl font-semibold text-[#04070d] dark:text-[#f8fafc] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 {item.title}
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
+              <p class="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94a3b8]">
                 {item.body}
               </p>
             </div>
-            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300">
               {item.action}
               <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </span>
@@ -367,10 +367,10 @@ const pathways = [
   </section>
 
   <!-- 6. Closing Banner -->
-  <section class="bg-[#13002f] text-[#faeeff]">
+  <section class="bg-[#04070d] text-[#f8fafc]">
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:flex-row sm:items-end sm:px-6 lg:px-8">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-blue-300">
           FeatherOS v{releases.latestStable} · GPL-3.0
         </p>
         <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -380,7 +380,7 @@ const pathways = [
       <div class="flex flex-wrap gap-3">
         <a
           href="/download/"
-          class="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#f4efff] px-6 py-3 font-display text-sm font-semibold text-[#13002f] hover:bg-white transition-colors"
+          class="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#eff6ff] px-6 py-3 font-display text-sm font-semibold text-[#04070d] hover:bg-white transition-colors"
         >
           Download v{releases.latestStable} →
         </a>

@@ -112,9 +112,9 @@ const TOUR_BY_ID: Record<TourId, TourItem> = {
 };
 
 function TourIcon({ id, active }: Readonly<{ id: TourId; active: boolean }>) {
-  let colorClass = 'text-[#6a5c85] dark:text-[#bdb8c5]';
+  let colorClass = 'text-[#64748b] dark:text-[#94a3b8]';
   if (active) {
-    colorClass = id === 'ai' ? 'text-amber-500 dark:text-amber-400' : 'text-violet-600 dark:text-violet-300';
+    colorClass = id === 'ai' ? 'text-amber-500 dark:text-amber-400' : 'text-blue-600 dark:text-blue-300';
   }
   const cls = `h-4 w-4 ${colorClass}`;
   switch (id) {
@@ -136,7 +136,7 @@ function TourIcon({ id, active }: Readonly<{ id: TourId; active: boolean }>) {
 function TourPreview({ active }: Readonly<{ active: TourItem }>) {
   if (active.image) {
     return (
-      <figure class="overflow-hidden rounded-2xl border border-violet-200 dark:border-white/15 bg-[#13002f] shadow-xl">
+      <figure class="overflow-hidden rounded-2xl border border-blue-200 dark:border-white/15 bg-[#04070d] shadow-xl">
         <img
           src={active.image}
           alt={active.imageAlt ?? active.label}
@@ -149,46 +149,46 @@ function TourPreview({ active }: Readonly<{ active: TourItem }>) {
 
   if (active.id === 'ai') {
     return (
-      <div class="rounded-2xl border border-violet-500/30 bg-[#13002f] p-5 sm:p-6 font-mono text-xs text-[#e4dcf2] shadow-2xl space-y-3">
+      <div class="rounded-2xl border border-blue-500/30 bg-[#04070d] p-5 sm:p-6 font-mono text-xs text-[#cbd5e1] shadow-2xl space-y-3">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5 text-[11px]">
-          <span class="text-violet-400 font-semibold">featherd · /run/feather/ai.sock</span>
+          <span class="text-blue-400 font-semibold">featherd · /run/feather/ai.sock</span>
           <span class="text-amber-400">● 100% Offline</span>
         </div>
-        <p><span class="text-violet-400">$</span> feather-ai status</p>
-        <p class="text-[#e4dcf2] pl-2">Daemon    : active (llama.cpp b13171)</p>
-        <p class="text-[#e4dcf2] pl-2">SLM       : Qwen2.5-0.5B-Instruct-Q4_K_M.gguf</p>
-        <p class="text-[#e4dcf2] pl-2">VLM       : SmolVLM-256M-Instruct-Q8_0.gguf</p>
-        <p class="text-[#e4dcf2] pl-2">Sandbox   : Landlock + seccomp-bpf + cgroups v2</p>
-        <p class="text-[#e4dcf2] pl-2">Ledger    : agent-ledger.jsonl (SHA-256 chained)</p>
-        <p class="pt-1"><span class="text-violet-400">$</span> feather-ai ask &quot;Explain Linux zRAM in one sentence&quot;</p>
-        <p class="text-fuchsia-300 pl-2">zRAM creates a compressed RAM-backed block device for faster swap and lower disk wear.</p>
+        <p><span class="text-blue-400">$</span> feather-ai status</p>
+        <p class="text-[#cbd5e1] pl-2">Daemon    : active (llama.cpp b13171)</p>
+        <p class="text-[#cbd5e1] pl-2">SLM       : Qwen2.5-0.5B-Instruct-Q4_K_M.gguf</p>
+        <p class="text-[#cbd5e1] pl-2">VLM       : SmolVLM-256M-Instruct-Q8_0.gguf</p>
+        <p class="text-[#cbd5e1] pl-2">Sandbox   : Landlock + seccomp-bpf + cgroups v2</p>
+        <p class="text-[#cbd5e1] pl-2">Ledger    : agent-ledger.jsonl (SHA-256 chained)</p>
+        <p class="pt-1"><span class="text-blue-400">$</span> feather-ai ask &quot;Explain Linux zRAM in one sentence&quot;</p>
+        <p class="text-sky-300 pl-2">zRAM creates a compressed RAM-backed block device for faster swap and lower disk wear.</p>
       </div>
     );
   }
 
   return (
-    <div class="rounded-2xl border border-violet-500/30 bg-linear-to-br from-[#13002f] via-[#1a073a] to-[#25134d] p-6 shadow-2xl space-y-4 text-[#faeeff]">
+    <div class="rounded-2xl border border-blue-500/30 bg-linear-to-br from-[#04070d] via-[#0a1222] to-[#0f1c36] p-6 shadow-2xl space-y-4 text-[#f8fafc]">
       <div class="flex items-center justify-between border-b border-white/15 pb-3">
         <span class="text-sm font-bold text-white">Windows Mode Architecture</span>
-        <span class="rounded-full bg-violet-500/15 border border-violet-500/30 px-2.5 py-0.5 text-[11px] font-mono text-violet-300">
+        <span class="rounded-full bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5 text-[11px] font-mono text-blue-300">
           KVM + FreeRDP3
         </span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div class="rounded-xl border border-white/15 bg-[#13002f]/70 p-3.5">
-          <p class="font-semibold text-violet-300">1. Isolated KVM</p>
-          <p class="mt-1 text-[#bdb8c5]">Windows 11 Pro guest stored on nocow /@winmode Btrfs subvolume.</p>
+        <div class="rounded-xl border border-white/15 bg-[#04070d]/70 p-3.5">
+          <p class="font-semibold text-blue-300">1. Isolated KVM</p>
+          <p class="mt-1 text-[#94a3b8]">Windows 11 Pro guest stored on nocow /@winmode Btrfs subvolume.</p>
         </div>
-        <div class="rounded-xl border border-white/15 bg-[#13002f]/70 p-3.5">
+        <div class="rounded-xl border border-white/15 bg-[#04070d]/70 p-3.5">
           <p class="font-semibold text-amber-300">2. RemoteApp</p>
-          <p class="mt-1 text-[#bdb8c5]">Streams individual Windows apps seamlessly beside KDE Plasma windows.</p>
+          <p class="mt-1 text-[#94a3b8]">Streams individual Windows apps seamlessly beside KDE Plasma windows.</p>
         </div>
-        <div class="rounded-xl border border-white/15 bg-[#13002f]/70 p-3.5">
-          <p class="font-semibold text-fuchsia-300">3. Auto-Hibernate</p>
-          <p class="mt-1 text-[#bdb8c5]">Suspends idle guest to free RAM while keeping USB &amp; shared folders ready.</p>
+        <div class="rounded-xl border border-white/15 bg-[#04070d]/70 p-3.5">
+          <p class="font-semibold text-sky-300">3. Auto-Hibernate</p>
+          <p class="mt-1 text-[#94a3b8]">Suspends idle guest to free RAM while keeping USB &amp; shared folders ready.</p>
         </div>
       </div>
-      <p class="text-[11px] font-mono text-[#bdb8c5]">
+      <p class="text-[11px] font-mono text-[#94a3b8]">
         Packages: featheros-winmode · featheros-rdp · featheros-appbridge
       </p>
     </div>
@@ -200,8 +200,8 @@ export default function FeatureTour() {
   const active = TOUR_BY_ID[activeId];
 
   return (
-    <div class="rounded-3xl border border-violet-200 dark:border-white/10 bg-white dark:bg-[#1a073a] p-4 sm:p-6 lg:p-8 shadow-sm">
-      <div class="flex flex-wrap gap-2 border-b border-violet-200 dark:border-white/10 pb-5" role="tablist" aria-label="FeatherOS showcase views">
+    <div class="rounded-3xl border border-blue-200 dark:border-white/10 bg-white dark:bg-[#0a1222] p-4 sm:p-6 lg:p-8 shadow-sm">
+      <div class="flex flex-wrap gap-2 border-b border-blue-200 dark:border-white/10 pb-5" role="tablist" aria-label="FeatherOS showcase views">
         {TOUR_ORDER.map((id) => {
           const item = TOUR_BY_ID[id];
           const isActive = id === activeId;
@@ -214,10 +214,10 @@ export default function FeatureTour() {
               aria-selected={isActive}
               aria-controls="tour-panel"
               onClick={() => setActiveId(id)}
-              class={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
+              class={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
                 isActive
-                  ? 'bg-violet-500/10 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300 border border-violet-500/30 font-semibold'
-                  : 'border border-transparent text-[#524769] dark:text-[#bdb8c5] hover:bg-violet-100 dark:hover:bg-white/10 hover:text-[#13002f] dark:hover:text-white'
+                  ? 'bg-blue-500/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 border border-blue-500/30 font-semibold'
+                  : 'border border-transparent text-[#475569] dark:text-[#94a3b8] hover:bg-blue-100 dark:hover:bg-white/10 hover:text-[#04070d] dark:hover:text-white'
               }`}
             >
               <TourIcon id={id} active={isActive} />
@@ -234,22 +234,22 @@ export default function FeatureTour() {
         class="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
       >
         <div class="lg:col-span-5 space-y-5">
-          <h3 class="text-2xl font-bold tracking-tight text-[#13002f] dark:text-white">
+          <h3 class="text-2xl font-bold tracking-tight text-[#04070d] dark:text-white">
             {active.headline}
           </h3>
-          <p class="text-sm sm:text-base leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
+          <p class="text-sm sm:text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
             {active.description}
           </p>
           <ul class="space-y-3 pt-1">
             {active.bullets.map((bullet) => (
-              <li key={bullet} class="flex items-start gap-2.5 text-sm text-[#3b2d57] dark:text-[#e4dcf2]">
-                <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
+              <li key={bullet} class="flex items-start gap-2.5 text-sm text-[#334155] dark:text-[#cbd5e1]">
+                <CircleCheck class="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
                 <span>{bullet}</span>
               </li>
             ))}
           </ul>
           {active.caption && (
-            <p class="text-xs font-mono text-[#6a5c85] dark:text-[#bdb8c5] pt-1">
+            <p class="text-xs font-mono text-[#64748b] dark:text-[#94a3b8] pt-1">
               {active.caption}
             </p>
           )}

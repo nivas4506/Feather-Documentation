@@ -59,11 +59,11 @@ const helpLinks = [
     <DownloadPicker client:load manifest={releases} />
   </section>
 
-  <section class="border-t border-violet-200/70 dark:border-white/10 bg-[#f5f2ff] dark:bg-[#160336]/70">
+  <section class="border-t border-blue-200/70 dark:border-white/10 bg-[#f1f5f9] dark:bg-[#070d19]/70">
     <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">After the download</p>
-        <h2 class="mt-2 font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff]">
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">After the download</p>
+        <h2 class="mt-2 font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#04070d] dark:text-[#f8fafc]">
           From ISO to desktop in four steps
         </h2>
       </div>
@@ -71,18 +71,18 @@ const helpLinks = [
         {helpLinks.map((item) => (
           <a
             href={item.href}
-            class="fos-3d-card group flex flex-col justify-between rounded-2xl border border-violet-200/80 dark:border-white/10 bg-white dark:bg-[#1a073a]/80 p-6 hover:border-violet-400/60"
+            class="fos-3d-card group flex flex-col justify-between rounded-2xl border border-blue-200/80 dark:border-white/10 bg-white dark:bg-[#0a1222]/80 p-6 hover:border-blue-400/60"
           >
             <div>
-              <span class="inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-200">
+              <span class="inline-flex rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-blue-700 dark:text-blue-200">
                 {item.step}
               </span>
-              <h3 class="mt-4 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+              <h3 class="mt-4 font-display text-base font-semibold text-[#04070d] dark:text-[#f8fafc] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 {item.title}
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">{item.desc}</p>
+              <p class="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94a3b8]">{item.desc}</p>
             </div>
-            <span class="mt-5 text-sm font-semibold text-violet-700 dark:text-violet-300">
+            <span class="mt-5 text-sm font-semibold text-blue-700 dark:text-blue-300">
               Open guide <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </span>
           </a>

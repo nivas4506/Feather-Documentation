@@ -50,7 +50,7 @@ const STAGE_BY_ID: Record<StageTabId, StageTab> = {
 };
 
 function StageIcon({ id, active }: Readonly<{ id: StageTabId; active: boolean }>) {
-  const cls = `h-3.5 w-3.5 ${active ? 'text-violet-200' : 'text-[#bdb8c5]'}`;
+  const cls = `h-3.5 w-3.5 ${active ? 'text-blue-200' : 'text-[#94a3b8]'}`;
   switch (id) {
     case 'demo':
       return <MonitorPlay class={cls} />;
@@ -100,7 +100,7 @@ export default function LandingStage() {
       onPointerLeave={handlePointerLeave}
     >
       <div
-        class="relative overflow-hidden rounded-2xl border border-violet-400/30 bg-[#13002f] shadow-[0_24px_80px_-20px_rgba(116,83,250,0.38)] transition-transform duration-200 ease-out"
+        class="relative overflow-hidden rounded-2xl border border-blue-400/30 bg-[#04070d] shadow-[0_24px_80px_-20px_rgba(37,99,235,0.38)] transition-transform duration-200 ease-out"
         style={{ transform: transformStyle }}
       >
         {/* Specular 3D Light Glare */}
@@ -108,20 +108,20 @@ export default function LandingStage() {
           class="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
           style={{
             opacity: tilt.hovering ? 1 : 0,
-            background: `radial-gradient(520px circle at ${tilt.gx}% ${tilt.gy}%, rgba(196,181,253,0.14), transparent 55%)`,
+            background: `radial-gradient(520px circle at ${tilt.gx}% ${tilt.gy}%, rgba(96,165,250,0.14), transparent 55%)`,
           }}
           aria-hidden="true"
         />
 
         {/* Top Window Chrome */}
-        <div class="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#1a073a]/95 px-4 py-2.5">
+        <div class="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0a1222]/95 px-4 py-2.5">
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-hidden="true">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-400/75" />
               <span class="h-2.5 w-2.5 rounded-full bg-amber-300/75" />
-              <span class="h-2.5 w-2.5 rounded-full bg-violet-300/75" />
+              <span class="h-2.5 w-2.5 rounded-full bg-blue-300/75" />
             </div>
-            <span class="hidden sm:inline font-mono text-[11px] text-[#bdb8c5]">
+            <span class="hidden sm:inline font-mono text-[11px] text-[#94a3b8]">
               FeatherOS v2.6.0 · Linux 7.3.4 · KDE Plasma 6
             </span>
           </div>
@@ -143,10 +143,10 @@ export default function LandingStage() {
                   aria-selected={isActive}
                   aria-controls="stage-panel"
                   onClick={() => setActiveId(id)}
-                  class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
+                  class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
                     isActive
-                      ? 'bg-violet-500/25 text-[#faeeff] border border-violet-300/40'
-                      : 'border border-transparent text-[#bdb8c5] hover:bg-white/10 hover:text-white'
+                      ? 'bg-blue-500/25 text-[#f8fafc] border border-blue-300/40'
+                      : 'border border-transparent text-[#94a3b8] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <StageIcon id={id} active={isActive} />
@@ -163,7 +163,7 @@ export default function LandingStage() {
           role="tabpanel"
           aria-labelledby={`stage-tab-${activeId}`}
         >
-          <div class="relative bg-[#13002f] aspect-video overflow-hidden">
+          <div class="relative bg-[#04070d] aspect-video overflow-hidden">
             <img
               key={active.id}
               src={active.src}
@@ -175,15 +175,15 @@ export default function LandingStage() {
           </div>
 
           {/* Caption Strip */}
-          <div class="flex flex-col gap-2 border-t border-white/10 bg-[#1a073a]/95 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-[#e4dcf2]">{active.caption}</p>
+          <div class="flex flex-col gap-2 border-t border-white/10 bg-[#0a1222]/95 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[#cbd5e1]">{active.caption}</p>
             <div class="flex items-center gap-3 shrink-0">
-              <span class="rounded-full border border-violet-300/30 bg-violet-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#e9d5ff]">
+              <span class="rounded-full border border-blue-300/30 bg-blue-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#bfdbfe]">
                 {active.meta}
               </span>
               <a
                 href="/explore/#tour"
-                class="font-semibold text-violet-300 hover:text-white transition-colors whitespace-nowrap"
+                class="font-semibold text-blue-300 hover:text-white transition-colors whitespace-nowrap"
               >
                 Full tour →
               </a>

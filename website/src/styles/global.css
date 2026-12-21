@@ -11,47 +11,47 @@
   --font-sans: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-accent-50: #f5f3ff;
-  --color-accent-100: #ede9fe;
-  --color-accent-200: #ddd6fe;
-  --color-accent-300: #c4b5fd;
-  --color-accent-400: #a78bfa;
-  --color-accent-500: #8b5cf6;
-  --color-accent-600: #7453fa;
-  --color-accent-700: #5b37e8;
-  --color-accent-800: #3b1c9e;
-  --color-accent-900: #25134d;
-  --color-accent-950: #13002f;
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bfdbfe;
+  --color-accent-300: #93c5fd;
+  --color-accent-400: #60a5fa;
+  --color-accent-500: #3b82f6;
+  --color-accent-600: #2563eb;
+  --color-accent-700: #1d4ed8;
+  --color-accent-800: #1e3a8a;
+  --color-accent-900: #0a1222;
+  --color-accent-950: #04070d;
 
-  --color-spark-400: #e9d5ff;
-  --color-spark-500: #c084fc;
-  --color-spark-600: #9333ea;
+  --color-spark-400: #7dd3fc;
+  --color-spark-500: #38bdf8;
+  --color-spark-600: #0284c7;
 }
 
 @layer base {
   :root {
-    --fos-bg: #faf8ff;
+    --fos-bg: #f8fafc;
     --fos-surface: #ffffff;
-    --fos-surface-muted: #f3effc;
-    --fos-border: #e5def7;
-    --fos-text: #13002f;
-    --fos-text-muted: #524769;
-    --fos-accent: #7453fa;
-    --fos-accent-strong: #5b37e8;
-    --fos-spark: #9333ea;
+    --fos-surface-muted: #f1f5f9;
+    --fos-border: #dbe4f0;
+    --fos-text: #04070d;
+    --fos-text-muted: #475569;
+    --fos-accent: #1d4ed8;
+    --fos-accent-strong: #1e40af;
+    --fos-spark: #0284c7;
     color-scheme: light;
   }
 
   :root[data-theme='dark'] {
-    --fos-bg: #13002f;
-    --fos-surface: #1a073a;
-    --fos-surface-muted: #220b49;
-    --fos-border: rgba(255, 255, 255, 0.12);
-    --fos-text: #faeeff;
-    --fos-text-muted: #bdb8c5;
-    --fos-accent: #a78bfa;
-    --fos-accent-strong: #7453fa;
-    --fos-spark: #e9d5ff;
+    --fos-bg: #04070d;
+    --fos-surface: #0a1222;
+    --fos-surface-muted: #0f1c36;
+    --fos-border: rgba(148, 163, 184, 0.16);
+    --fos-text: #f1f5f9;
+    --fos-text-muted: #94a3b8;
+    --fos-accent: #60a5fa;
+    --fos-accent-strong: #2563eb;
+    --fos-spark: #7dd3fc;
     color-scheme: dark;
   }
 
@@ -120,28 +120,15 @@
 }
 
 .fos-glass-pill {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(147, 197, 253, 0.25);
   backdrop-filter: blur(12px);
 }
 
 .fos-glass-surface {
-  background-color: rgba(26, 7, 58, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(10, 18, 34, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
   backdrop-filter: blur(14px);
-}
-
-.fos-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(116, 83, 250, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(116, 83, 250, 0.1) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-:root[data-theme='dark'] .fos-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(167, 139, 250, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 139, 250, 0.09) 1px, transparent 1px);
 }
 
 /* GPU-composited 3D perspective depth hover */
@@ -152,7 +139,7 @@
 
 .fos-3d-card:hover {
   transform: perspective(1100px) translateY(-4px) rotateX(1.5deg);
-  box-shadow: 0 22px 48px -20px rgba(116, 83, 250, 0.36);
+  box-shadow: 0 22px 48px -20px rgba(37, 99, 235, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
