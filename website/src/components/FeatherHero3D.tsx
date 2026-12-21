@@ -541,7 +541,7 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
               alt={activeView.imageAlt ?? activeView.title}
               class="h-full w-full object-cover"
             />
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#13002f]/90 via-[#13002f]/20 to-[#13002f]/40" />
+            <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#13002f]/90 via-[#13002f]/20 to-[#13002f]/40" />
           </div>
         )}
 
@@ -696,7 +696,7 @@ export default function FeatherHero3D({ mode = 'hero' }: Readonly<FeatherHero3DP
                     />
                   </div>
                 ) : (
-                  <div class="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-[#13002f] via-[#2b1068] to-[#7453fa]">
+                  <div class="flex aspect-video w-full items-center justify-center bg-linear-to-br from-[#13002f] via-[#2b1068] to-[#7453fa]">
                     <span class="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#faeeff] backdrop-blur-md">
                       Live WebGL
                     </span>

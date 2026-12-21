@@ -32,7 +32,7 @@ interface AppsGalleryProps {
 
 const CATEGORIES = ['All', 'AI & Voice', 'Desktop & Apps', 'Windows & Gaming', 'Security & System'];
 
-function AppIcon({ name }: { name: string }) {
+function AppIcon({ name }: Readonly<{ name: string }>) {
   const cls = 'h-5 w-5 text-violet-600 dark:text-violet-400';
   switch (name) {
     case 'sparkles':
@@ -56,7 +56,7 @@ function AppIcon({ name }: { name: string }) {
   }
 }
 
-export default function AppsGallery({ apps, packageGroups, packageCount }: AppsGalleryProps) {
+export default function AppsGallery({ apps, packageGroups, packageCount }: Readonly<AppsGalleryProps>) {
   const [selected, setSelected] = useState('All');
 
   const filtered =

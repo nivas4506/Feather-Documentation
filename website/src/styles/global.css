@@ -60,6 +60,39 @@
     font-family: var(--font-sans);
   }
 
+  .fos-body,
+  .fos-body * {
+    box-sizing: border-box;
+  }
+
+  .fos-body {
+    margin: 0;
+  }
+
+  .fos-body a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fos-body ul,
+  .fos-body ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fos-body h1,
+  .fos-body h2,
+  .fos-body h3,
+  .fos-body h4,
+  .fos-body p {
+    margin: 0;
+  }
+
+  .fos-body button {
+    font: inherit;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

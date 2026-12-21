@@ -8,6 +8,9 @@ export default defineConfig({
   site: 'https://featheros.org',
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      chunkSizeWarningLimit: 600,
+    },
   },
   integrations: [
     preact(),
