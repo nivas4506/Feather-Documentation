@@ -11,356 +11,388 @@ const bootMetric = benchmarks.metrics.find((metric) => metric.id === 'boot-time'
 const bootBars = bootMetric?.comparisons.slice(0, 5) ?? [];
 const maxBootVal = Math.max(...bootBars.map((item) => item.value), 1);
 
-const capabilities = [
+const heroSpecs = [
+  { value: '5.52 s', label: 'Boot to Plasma 6' },
+  { value: 'Linux 7.3.4', label: 'Custom Agentic Kernel' },
+  { value: '48 Packages', label: 'Native Debian Suite' },
+  { value: '20 GB', label: 'Minimum Disk Space' },
+];
+
+const pillars = [
   {
-    number: '01',
-    title: 'Private by default',
-    text: 'Feather AI runs local models through featherd. No account, API key, or cloud round trip is required.',
+    tag: 'Tier 3 · Offline AI',
+    title: 'Private SLM & Vision Built In',
+    summary:
+      'featherd (/run/feather/ai.sock) serves Qwen2.5-0.5B-Instruct and SmolVLM-256M via llama.cpp with zero cloud keys. Summon Feather HUD (Meta+Space) or Assistant (Meta+A) anywhere.',
+    image: '/assets/tiers/tier-3-ai.png',
+    alt: 'Offline local AI neural core 3D render',
+    href: '/docs/user-guide/desktop-tour/',
   },
   {
-    number: '02',
-    title: 'Recoverable by design',
-    text: 'Btrfs snapshots, GRUB rollback, LUKS2, and Argon2id keep both the system and your recovery options intact.',
+    tag: 'Tier 2 · Recovery',
+    title: 'Self-Healing Btrfs & LUKS2',
+    summary:
+      'Ten structured Btrfs subvolumes let you roll back broken updates straight from GRUB without touching /@home, backed by Calamares LUKS2 + Argon2id disk encryption.',
+    image: '/assets/tiers/tier-2-base.png',
+    alt: 'Encrypted Btrfs snapshot vault 3D render',
+    href: '/docs/administration/updates/',
   },
   {
-    number: '03',
-    title: 'Compatible in practice',
-    text: 'Launch Steam and Proton games natively, or stream Windows 11 apps through an isolated RemoteApp workspace.',
+    tag: 'Tier 4 · Desktop & Apps',
+    title: 'KDE Plasma 6 + Windows Mode',
+    summary:
+      'Wayland Plasma 6 with an offline-ready Store, preconfigured Steam/Proton gaming, and KVM + FreeRDP3 RemoteApp windows for Windows 11 Pro apps side-by-side.',
+    image: '/assets/tiers/tier-4-desktop.png',
+    alt: 'Floating glass desktop workspace 3D render',
+    href: '/docs/administration/networking/',
+  },
+  {
+    tag: 'Tier 1 · Kernel',
+    title: 'Custom Linux 7.3.4 Foundation',
+    summary:
+      'Compiled with NVMe, Intel VMD, eMMC/SD, eBPF/BTF, Landlock, seccomp-bpf, and sched_ext built-in — plus feather-kernel-guard auto-yield during games.',
+    image: '/assets/tiers/tier-1-kernel.png',
+    alt: 'Custom Linux 7.3.4 silicon core 3D render',
+    href: '/docs/developer/architecture/',
   },
 ];
 
-const installSteps = [
+const installFlow = [
   {
-    title: 'Join',
-    text: 'Combine the two ISO parts on Windows, Linux, or macOS.',
+    step: '01',
+    title: 'Fetch 3 Release Files',
+    detail: 'Download part.aa, part.ab, and .sha256 from GitHub Releases.',
   },
   {
-    title: 'Verify',
-    text: 'Compare the completed image against the published SHA-256 digest.',
+    step: '02',
+    title: 'Join & Verify Hash',
+    detail: 'Merge both parts and confirm the combined SHA-256 digest.',
   },
   {
-    title: 'Flash',
-    text: 'Write the ISO in DD mode with Rufus, Etcher, or Ventoy.',
+    step: '03',
+    title: 'Flash USB in DD Mode',
+    detail: 'Write with Rufus (DD Image mode), balenaEtcher, or Ventoy.',
   },
   {
-    title: 'Boot',
-    text: 'Choose your disk layout, encryption, account, and desktop preferences.',
+    step: '04',
+    title: 'Run 13-Step OOBE',
+    detail: 'Set Wi-Fi, PIN, encryption, and theme on your first boot.',
   },
 ];
 
-const audiences = [
+const pathways = [
   {
-    label: 'For your existing laptop',
-    title: 'Windows replacement',
-    text: 'Hybrid BIOS/UEFI support, Intel VMD and NVMe drivers, and a guided Calamares installer.',
+    badge: 'Switchers',
+    title: 'Move from Windows cleanly',
+    body: 'Hybrid BIOS/UEFI ISO, 23 GB dual-boot support, built-in Wi-Fi/NVMe drivers, and guided Calamares partitioning.',
     href: '/download/',
-    cta: 'Prepare the ISO',
+    action: 'Get the ISO',
   },
   {
-    label: 'For a careful review',
-    title: 'Evidence first',
-    text: 'Real desktop captures, benchmark runs, hardware requirements, and a complete package inventory.',
+    badge: 'Evaluators',
+    title: 'Inspect real captures & numbers',
+    body: 'Tour live QEMU screenshots, review all 8 November 2026 Phoronix benchmarks, and browse every native package.',
     href: '/explore/',
-    cta: 'Inspect the system',
+    action: 'Open Explore Tour',
   },
   {
-    label: 'For developers',
-    title: 'Build and modify',
-    text: 'The Debian base, native AI SDK, kernel configuration, and ISO build process are documented.',
+    badge: 'Developers',
+    title: 'Rebuild kernel, ISO & AI SDK',
+    body: 'Incremental Docker ISO builds, kernel-featheros.config, and native C/GTK3 apps powered by <feather/ai.h>.',
     href: '/docs/developer/building/',
-    cta: 'Read build docs',
+    action: 'Read Build Guide',
   },
 ];
 ---
 
 <MarketingLayout
-  title="FeatherOS — A local-first desktop OS"
-  description="FeatherOS combines Debian 13, KDE Plasma 6, an agentic Linux kernel, private local AI, and Windows compatibility in one desktop operating system."
+  title="FeatherOS — Linux, Built for Local Intelligence"
+  description="FeatherOS unites Debian 13 (Trixie), KDE Plasma 6, a custom Linux 7.3.4 kernel, offline local AI, Btrfs GRUB rollback, and Windows 11 RemoteApp mode."
   transparentHeader={true}
 >
-  <!-- Home: opening statement -->
+  <!-- 1. Centered Flagship Hero + Live Desktop Stage -->
   <section class="relative isolate overflow-hidden border-b border-white/10 bg-[#13002f] text-[#faeeff]">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <img src="/assets/gradient-wave-back.svg" alt="" class="absolute left-1/2 top-[-30%] w-[min(150%,1180px)] -translate-x-1/2 opacity-55" />
-      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(19,0,47,0.96)_10%,rgba(19,0,47,0.58)_58%,rgba(19,0,47,0.88)_100%)]"></div>
-      <div class="fos-hero-grid absolute inset-0 opacity-25"></div>
+    <div class="pointer-events-none select-none absolute inset-0" aria-hidden="true">
+      <img
+        src="/assets/gradient-wave-back.svg"
+        alt=""
+        class="absolute left-1/2 top-[-22%] w-[min(165%,1480px)] max-w-none -translate-x-1/2 opacity-60"
+      />
+      <img
+        src="/assets/gradient-wave-mid.svg"
+        alt=""
+        class="absolute left-1/2 top-[26%] w-[min(140%,1280px)] max-w-none -translate-x-1/2 opacity-55 mix-blend-lighten"
+      />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(19,0,47,0.35),rgba(19,0,47,0.92)_78%)]"></div>
     </div>
 
-    <div class="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-10 px-4 py-16 sm:min-h-[720px] sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:px-8">
-      <div class="max-w-3xl">
+    <div class="relative z-10 mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
         <a
           href="/docs/changelog/"
-          class="inline-flex items-center gap-2 border-b border-violet-300/40 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-200"
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-xs text-violet-100 backdrop-blur-md transition-colors hover:bg-white/15"
         >
-          FeatherOS v{releases.latestStable} · Debian 13
+          <span class="h-1.5 w-1.5 rounded-full bg-violet-300" aria-hidden="true"></span>
+          <span>FeatherOS v{releases.latestStable} · Debian 13 + KDE Plasma 6</span>
           <span aria-hidden="true">→</span>
         </a>
 
-        <h1 class="mt-7 max-w-[760px] font-display text-[clamp(3.25rem,8vw,7.25rem)] font-medium leading-[0.86] tracking-[-0.055em]">
-          A desktop<br />
-          that thinks<br />
-          <span class="text-violet-300">at the edge.</span>
+        <h1 class="mt-7 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-[#faeeff] sm:text-6xl lg:text-[76px]">
+          Linux, Built for{' '}
+          <span class="bg-linear-to-r from-[#c4b5fd] via-[#e9d5ff] to-white bg-clip-text text-transparent">
+            Local Intelligence.
+          </span>
         </h1>
 
-        <p class="mt-8 max-w-xl text-base leading-7 text-[#cbc4d8] sm:text-lg">
-          Local AI, Btrfs recovery, and Windows compatibility come together in a fast KDE Plasma desktop built on a custom Linux 7.3.4 kernel.
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-[#cbc4d8] sm:text-lg">
+          Run private SLM and vision models offline, switch seamlessly into Windows 11 RemoteApp windows, and recover any broken upgrade straight from GRUB.
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="/download/"
-            class="inline-flex min-h-12 items-center justify-between gap-7 rounded-full bg-[#f4efff] px-6 text-sm font-semibold text-[#13002f] transition-transform hover:-translate-y-0.5"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#f4efff] px-7 py-3.5 font-display text-sm font-semibold text-[#13002f] shadow-lg transition-transform hover:-translate-y-0.5"
           >
-            Download v{releases.latestStable}
-            <span aria-hidden="true">↗</span>
+            <span>Download v{releases.latestStable}</span>
+            <span class="rounded-full bg-[#13002f]/10 px-2 py-0.5 font-mono text-[11px]">
+              {artifact?.size ?? '3.09 GiB'}
+            </span>
           </a>
           <a
             href="/explore/"
-            class="text-sm font-semibold text-white underline decoration-white/30 underline-offset-8 hover:decoration-white"
+            class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-display text-sm font-medium text-[#faeeff] backdrop-blur-md transition-colors hover:bg-white/20"
           >
-            See what is inside
+            Explore Benchmarks
+          </a>
+          <a
+            href="/docs/"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-3.5 font-display text-sm font-medium text-violet-200 transition-colors hover:text-white"
+          >
+            Read Docs →
           </a>
         </div>
       </div>
 
-      <div class="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end">
-        <div class="absolute -inset-8 rounded-full bg-violet-500/10 blur-3xl" aria-hidden="true"></div>
-        <div class="relative border-l border-t border-white/15 bg-[#1a073a]/65 p-5 backdrop-blur-xl sm:p-7">
-          <div class="flex items-center justify-between border-b border-white/10 pb-4">
-            <div>
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-violet-300">System status</p>
-              <p class="mt-1 font-display text-lg font-semibold">Feather shell</p>
-            </div>
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_18px_rgba(110,231,183,0.9)]" aria-label="System ready"></span>
+      <!-- Compact 4-Metric Spec Ribbon -->
+      <dl class="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 text-center backdrop-blur-md sm:grid-cols-4">
+        {heroSpecs.map((spec) => (
+          <div class="bg-[#13002f]/70 px-4 py-4">
+            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#bdb8c5]">{spec.label}</dt>
+            <dd class="mt-1 font-display text-lg font-semibold text-[#faeeff] sm:text-xl">{spec.value}</dd>
           </div>
+        ))}
+      </dl>
 
-          <div class="grid grid-cols-2 border-b border-white/10">
-            <div class="border-r border-white/10 py-6 pr-5">
-              <p class="font-mono text-3xl font-semibold text-violet-200">5.52<span class="text-base"> s</span></p>
-              <p class="mt-2 text-xs text-[#bdb8c5]">Boot to desktop</p>
-            </div>
-            <div class="py-6 pl-5">
-              <p class="font-mono text-3xl font-semibold text-violet-200">48</p>
-              <p class="mt-2 text-xs text-[#bdb8c5]">Native packages</p>
-            </div>
-          </div>
-
-          <div class="py-5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-[#bdb8c5]">Local AI core</span>
-              <span class="font-mono text-emerald-300">OFFLINE</span>
-            </div>
-            <div class="mt-3 h-px bg-white/10">
-              <div class="h-px w-[82%] bg-linear-to-r from-violet-400 to-fuchsia-300"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-px bg-white/10 text-center">
-            <div class="bg-[#13002f] px-2 py-4">
-              <p class="font-mono text-sm">Qwen</p>
-              <p class="mt-1 text-[10px] text-[#bdb8c5]">Text model</p>
-            </div>
-            <div class="bg-[#13002f] px-2 py-4">
-              <p class="font-mono text-sm">SmolVLM</p>
-              <p class="mt-1 text-[10px] text-[#bdb8c5]">Vision model</p>
-            </div>
-            <div class="bg-[#13002f] px-2 py-4">
-              <p class="font-mono text-sm">RAG</p>
-              <p class="mt-1 text-[10px] text-[#bdb8c5]">Local index</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Evidence strip -->
-  <section class="border-b border-violet-200/70 dark:border-white/10">
-    <div class="mx-auto grid max-w-7xl divide-y divide-violet-200/70 dark:divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-      <div class="px-4 py-7 sm:px-6 lg:px-8">
-        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">01 / Kernel</p>
-        <p class="mt-2 font-display text-lg font-semibold">Linux 7.3.4, tuned in-house</p>
-      </div>
-      <div class="px-4 py-7 sm:px-6 lg:px-8">
-        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">02 / Base</p>
-        <p class="mt-2 font-display text-lg font-semibold">Debian 13, long-lived foundation</p>
-      </div>
-      <div class="px-4 py-7 sm:px-6 lg:px-8">
-        <p class="font-mono text-xs text-violet-700 dark:text-violet-300">03 / Desktop</p>
-        <p class="mt-2 font-display text-lg font-semibold">KDE Plasma 6, ready on Wayland</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Desktop proof -->
-  <section class="bg-[#f4f1fb] dark:bg-[#160336]/70">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div class="grid items-end gap-8 lg:grid-cols-[1fr_340px]">
-        <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-            Actual desktop
-          </p>
-          <h2 class="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-6xl">
-            See the system before you install it.
-          </h2>
-        </div>
-        <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">
-          These captures come from QEMU sessions, not concept renders. Switch views to inspect boot, the shell, launcher, and recovery menu.
-        </p>
-      </div>
-
-      <div class="mt-10">
+      <!-- Live Interactive Desktop Stage -->
+      <div class="mt-12">
         <LandingStage client:load />
       </div>
     </div>
   </section>
 
-  <!-- Capability narrative -->
+  <!-- 2. Four Architectural Pillars (2x2 Visual Cards) -->
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-[300px_1fr]">
-      <div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
+      <div class="max-w-2xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-          What changes
+          System Architecture
         </p>
-        <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
-          One coherent system, not an app bundle.
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+          Four layers engineered to work as one
         </h2>
       </div>
+      <a
+        href="/docs/developer/architecture/"
+        class="text-sm font-semibold text-violet-700 dark:text-violet-300 hover:underline whitespace-nowrap"
+      >
+        Full architecture spec →
+      </a>
+    </div>
 
-      <div class="divide-y divide-violet-200/80 border-y border-violet-200/80 dark:divide-white/10 dark:border-white/10">
-        {capabilities.map((item) => (
-          <article class="grid gap-3 py-7 sm:grid-cols-[70px_210px_1fr] sm:items-start sm:gap-5">
-            <p class="font-mono text-xs font-semibold text-violet-700 dark:text-violet-300">{item.number}</p>
-            <h3 class="font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
-            <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{item.text}</p>
-          </article>
-        ))}
-      </div>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {pillars.map((item) => (
+        <a
+          href={item.href}
+          class="fos-3d-card group flex flex-col overflow-hidden rounded-3xl border border-violet-200/80 bg-white shadow-xs transition-colors hover:border-violet-400/70 dark:border-white/10 dark:bg-[#1a073a]/80"
+        >
+          <div class="relative aspect-16/9 w-full overflow-hidden bg-[#13002f]">
+            <img
+              src={item.image}
+              alt={item.alt}
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <span class="absolute top-4 left-4 rounded-full border border-white/20 bg-[#13002f]/75 px-3 py-1 font-mono text-[11px] font-semibold text-[#e9d5ff] backdrop-blur-md">
+              {item.tag}
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
+                {item.summary}
+              </p>
+            </div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
+              Read specification
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- Measured performance -->
+  <!-- 3. Measured Benchmarks (Bars Left, Summary Right) -->
   <section class="border-y border-violet-200/70 bg-[#f4f1fb] dark:border-white/10 dark:bg-[#160336]/70">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-      <div>
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+      <div class="rounded-2xl border border-violet-200/80 bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#1a073a]/85 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between border-b border-violet-200/70 pb-3 dark:border-white/10">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+            systemd-analyze graphical.target
+          </span>
+          <span class="font-mono text-xs text-[#6a5c85] dark:text-[#bdb8c5]">Lower is faster</span>
+        </div>
+
+        <div class="space-y-3.5 pt-1">
+          {bootBars.map((row) => {
+            const pct = Math.max(8, Math.round((row.value / maxBootVal) * 100));
+            return (
+              <div>
+                <div class="mb-1 flex items-center justify-between text-xs">
+                  <span class={row.isFeather ? 'font-bold text-violet-700 dark:text-violet-300' : 'text-[#524769] dark:text-[#bdb8c5]'}>
+                    {row.system}
+                  </span>
+                  <span class={row.isFeather ? 'font-mono font-bold text-violet-700 dark:text-violet-300' : 'font-mono text-[#6a5c85] dark:text-[#9c92ad]'}>
+                    {row.display}
+                  </span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-violet-100 dark:bg-white/10">
+                  <div
+                    class={row.isFeather ? 'h-full rounded-full bg-linear-to-r from-[#7453fa] to-[#c4b5fd]' : 'h-full rounded-full bg-violet-300/70 dark:bg-white/25'}
+                    style={`width: ${pct}%`}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="space-y-5">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-          Measured November 2026
+          November 2026 Phoronix Suite
         </p>
-        <p class="mt-5 font-mono text-6xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-7xl">
-          5.52
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+          5.52 s cold boot, tested against five desktops.
+        </h2>
+        <p class="text-sm leading-6 text-[#524769] dark:text-[#bdb8c5] sm:text-base">
+          Every timing on this site comes from repeatable Phoronix Test Suite and <code class="font-mono">systemd-analyze</code> runs comparing FeatherOS with Ubuntu 26.04.1, CachyOS, Linux Mint 22.3, Zorin OS 18.1, and Windows 11 Pro 26H2.
         </p>
-        <p class="mt-2 text-sm font-semibold text-violet-700 dark:text-violet-300">seconds to graphical.target</p>
-        <p class="mt-5 max-w-sm text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">
-          The result is part of a repeatable benchmark set, not a best-case visual claim.
-        </p>
-        <a href="/explore/#benchmarks" class="mt-6 inline-block text-sm font-semibold text-violet-700 underline decoration-violet-300 underline-offset-8 dark:text-violet-300">
-          Compare all systems →
+        <a
+          href="/explore/#benchmarks"
+          class="inline-flex items-center gap-2 rounded-full border border-violet-300 bg-white px-5 py-2.5 text-sm font-semibold text-violet-800 transition-colors hover:border-violet-500 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+        >
+          Inspect all 8 benchmarks →
         </a>
       </div>
-
-      <div class="space-y-4 lg:pt-2">
-        {bootBars.map((row) => {
-          const pct = Math.max(8, Math.round((row.value / maxBootVal) * 100));
-          return (
-            <div class="grid grid-cols-[130px_1fr_64px] items-center gap-3 text-xs sm:grid-cols-[170px_1fr_64px]">
-              <span class={row.isFeather ? 'font-bold text-violet-700 dark:text-violet-300' : 'text-[#524769] dark:text-[#bdb8c5]'}>
-                {row.system}
-              </span>
-              <div class="h-2 overflow-hidden bg-violet-200/60 dark:bg-white/10">
-                <div
-                  class={row.isFeather ? 'h-full bg-violet-600 dark:bg-violet-300' : 'h-full bg-violet-300/80 dark:bg-white/25'}
-                  style={`width: ${pct}%`}
-                />
-              </div>
-              <span class="text-right font-mono font-semibold text-[#13002f] dark:text-[#faeeff]">{row.display}</span>
-            </div>
-          );
-        })}
-      </div>
     </div>
   </section>
 
-  <!-- Installation route -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-    <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
-      <div>
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-          Installation route
-        </p>
-        <h2 class="mt-3 font-display text-3xl font-semibold leading-tight text-[#13002f] dark:text-[#faeeff] sm:text-5xl">
-          Four steps from archive to desktop.
-        </h2>
-      </div>
-
-      <ol class="grid grid-cols-1 border-t border-violet-200/80 dark:border-white/10 sm:grid-cols-2">
-        {installSteps.map((step, index) => (
-          <li class="border-b border-violet-200/80 py-6 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 dark:border-white/10">
-            <div class="flex gap-4">
-              <span class="font-mono text-xs font-semibold text-violet-700 dark:text-violet-300">0{index + 1}</span>
-              <div>
-                <h3 class="font-display text-lg font-semibold text-[#13002f] dark:text-[#faeeff]">{step.title}</h3>
-                <p class="mt-1 text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{step.text}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+  <!-- 4. Split-ISO Quick Start Flow -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 space-y-10">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+        Fast Setup
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[#13002f] dark:text-[#faeeff] sm:text-4xl">
+        Reassemble, verify, and boot in four steps
+      </h2>
     </div>
 
+    <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {installFlow.map((item) => (
+        <li class="rounded-2xl border border-violet-200/80 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#1a073a]/80">
+          <span class="inline-flex h-7 items-center rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 font-mono text-xs font-bold text-violet-700 dark:text-violet-200">
+            {item.step}
+          </span>
+          <h3 class="mt-3.5 font-display text-base font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#524769] dark:text-[#bdb8c5]">{item.detail}</p>
+        </li>
+      ))}
+    </ol>
+
     {artifact && (
-      <div class="mt-10">
-        <QuickStartTabs
-          client:visible
-          filename={artifact.filename}
-          sha256={artifact.sha256}
-          partA={artifact.parts[0]?.name ?? `${artifact.filename}.part.aa`}
-          partB={artifact.parts[1]?.name ?? `${artifact.filename}.part.ab`}
-          version={releases.latestStable}
-        />
-      </div>
+      <QuickStartTabs
+        client:visible
+        filename={artifact.filename}
+        sha256={artifact.sha256}
+        partA={artifact.parts[0]?.name ?? `${artifact.filename}.part.aa`}
+        partB={artifact.parts[1]?.name ?? `${artifact.filename}.part.ab`}
+        version={releases.latestStable}
+      />
     )}
   </section>
 
-  <!-- Audience routes -->
-  <section class="border-t border-violet-200/70 dark:border-white/10">
+  <!-- 5. Role-Based Pathways -->
+  <section class="border-t border-violet-200/70 bg-[#f4f1fb] dark:border-white/10 dark:bg-[#160336]/70">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3">
-        {audiences.map((item, index) => (
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {pathways.map((item) => (
           <a
             href={item.href}
-            class:list={[
-              'group min-h-[280px] border-violet-200/80 p-6 transition-colors hover:bg-violet-50 dark:border-white/10 dark:hover:bg-white/5 sm:p-8',
-              index > 0 ? 'border-t md:border-l md:border-t-0' : '',
-            ]}
+            class="group flex flex-col justify-between rounded-2xl border border-violet-200/80 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-[#1a073a]/80"
           >
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">{item.label}</p>
-            <h2 class="mt-8 font-display text-2xl font-semibold text-[#13002f] dark:text-[#faeeff]">{item.title}</h2>
-            <p class="mt-3 max-w-xs text-sm leading-6 text-[#524769] dark:text-[#bdb8c5]">{item.text}</p>
-            <p class="mt-8 text-sm font-semibold text-violet-700 dark:text-violet-300">
-              {item.cta} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-            </p>
+            <div>
+              <span class="inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-200">
+                {item.badge}
+              </span>
+              <h3 class="mt-4 font-display text-xl font-semibold text-[#13002f] dark:text-[#faeeff] group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#524769] dark:text-[#bdb8c5]">
+                {item.body}
+              </p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300">
+              {item.action}
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            </span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Closing -->
+  <!-- 6. Closing Banner -->
   <section class="bg-[#13002f] text-[#faeeff]">
     <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:flex-row sm:items-end sm:px-6 lg:px-8">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">FeatherOS v{releases.latestStable}</p>
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">
+          FeatherOS v{releases.latestStable} · GPL-3.0
+        </p>
         <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-          Start with the system. Keep your data local.
+          Own your desktop stack from kernel to AI.
         </h2>
       </div>
-      <a
-        href="/download/"
-        class="inline-flex shrink-0 items-center gap-8 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15"
-      >
-        Get FeatherOS
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/download/"
+          class="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#f4efff] px-6 py-3 font-display text-sm font-semibold text-[#13002f] hover:bg-white transition-colors"
+        >
+          Download v{releases.latestStable} →
+        </a>
+        <a
+          href="https://github.com/nivas4506/FeatherOS"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center rounded-full border border-white/20 bg-white/10 px-6 py-3 font-display text-sm font-medium text-white hover:bg-white/15 transition-colors"
+        >
+          GitHub Repo
+        </a>
+      </div>
     </div>
   </section>
 </MarketingLayout>

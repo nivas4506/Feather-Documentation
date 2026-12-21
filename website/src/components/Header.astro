@@ -17,7 +17,6 @@ const docsMenuItems = [
 
 const isDocsActive = pathname === '/docs' || pathname.startsWith('/docs/');
 const isExploreActive = pathname === '/explore' || pathname.startsWith('/explore/');
-const is3dActive = pathname === '/3d' || pathname.startsWith('/3d/');
 const isDownloadActive = pathname === '/download' || pathname.startsWith('/download/');
 ---
 
@@ -59,23 +58,6 @@ const isDownloadActive = pathname === '/download' || pathname.startsWith('/downl
         ]}
       >
         Explore
-      </a>
-
-      <a
-        href="/3d/"
-        aria-current={is3dActive ? 'page' : undefined}
-        class:list={[
-          'transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 rounded-sm',
-          transparent
-            ? is3dActive
-              ? 'text-white font-semibold'
-              : 'text-white/75 hover:text-white'
-            : is3dActive
-              ? 'text-violet-700 dark:text-violet-300 font-semibold'
-              : 'text-[#524769] hover:text-[#13002f] dark:text-white/75 dark:hover:text-white',
-        ]}
-      >
-        3D Studio
       </a>
 
       <a
@@ -230,7 +212,6 @@ const isDownloadActive = pathname === '/download' || pathname.startsWith('/downl
   >
     <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
       <a href="/explore/" aria-current={isExploreActive ? 'page' : undefined} class="rounded-xl px-3 py-2 text-sm font-medium text-[#13002f] dark:text-white/90 hover:bg-violet-500/10">Explore</a>
-      <a href="/3d/" aria-current={is3dActive ? 'page' : undefined} class="rounded-xl px-3 py-2 text-sm font-medium text-[#13002f] dark:text-white/90 hover:bg-violet-500/10">3D Studio</a>
       <a href="/download/" aria-current={isDownloadActive ? 'page' : undefined} class="rounded-xl px-3 py-2 text-sm font-medium text-[#13002f] dark:text-white/90 hover:bg-violet-500/10">Download</a>
       <a href="/docs/" aria-current={isDocsActive ? 'page' : undefined} class="rounded-xl px-3 py-2 text-sm font-medium text-[#13002f] dark:text-white/90 hover:bg-violet-500/10">Documentation</a>
       <a href="https://github.com/nivas4506/FeatherOS" target="_blank" rel="noopener noreferrer" class="rounded-xl px-3 py-2 text-sm font-medium text-[#13002f] dark:text-white/90 hover:bg-violet-500/10">GitHub</a>
